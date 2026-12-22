@@ -1,0 +1,119 @@
+rules:
+  - id: python-eval-exec
+    languages: [python]
+    message: Avoid using eval() or exec() on potentially untrusted input (CWE-94 / CWE-95).
+    severity: ERROR
+    metadata:
+      cwe: "CWE-95"
+      category: security
+      owasp: "A03:2021-Injection"
+      fix: Replace eval()/exec() with ast.literal_eval() or an explicit safe parser.
+    patterns:
+      - pattern-either:
+          - pattern: eval(...)
+          - pattern: exec(...)
+
+  - id: python-subprocess-shell-true
+    languages: [python]
+    message: Avoid shell=True in subprocess calls to prevent OS command injection (CWE-78).
+    severity: ERROR
+    metadata:
+      cwe: "CWE-78"
+      category: security
+      owasp: "A03:2021-Injection"
+      fix: Pass a list of arguments and set shell=False.
+    patterns:
+      - pattern: subprocess.$FUNC(..., shell=True, ...)
+
+  - id: python-sql-fstring
+    languages: [python]
+    message: Possible SQL injection via formatted SQL string (CWE-89).
+    severity: ERROR
+    metadata:
+      cwe: "CWE-89"
+      category: security
+      owasp: "A03:2021-Injection"
+      fix: Use parameterized queries with bound parameters instead of string interpolation.
+    patterns:
+      - pattern-either:
+          - pattern: $CUR.execute(f"...")
+          - pattern: $CUR.execute("..." % $VAR)
+          - pattern: $CUR.execute("..." + $VAR)
+
+  - id: python-pickle-loads
+    languages: [python]
+    message: Unsafe deserialization using pickle.load/loads (CWE-502).
+    severity: ERROR
+    metadata:
+      cwe: "CWE-502"
+      category: security
+      owasp: "A08:2021-Software and Data Integrity Failures"
+      fix: Use safe serialization formats such as JSON instead of pickle for untrusted data.
+    patterns:
+      - pattern-either:
+          - pattern: pickle.loads(...)
+          - pattern: pickle.load(...)
+
+  - id: python-yaml-unsafe-load
+    languages: [python]
+    message: Unsafe YAML loading allows arbitrary object instantiation (CWE-502).
+    severity: ERROR
+    metadata:
+      cwe: "CWE-502"
+      category: security
+      owasp: "A08:2021-Software and Data Integrity Failures"
+      fix: Use yaml.safe_load() instead of yaml.load() without SafeLoader.
+    patterns:
+      - pattern: yaml.load($DATA)
+
+  - id: python-weak-hash-md5-sha1
+    languages: [python]
+    message: Weak cryptographic hash algorithm (MD5/SHA1) used (CWE-327).
+    severity: WARNING
+    metadata:
+      cwe: "CWE-327"
+      category: security
+      owasp: "A02:2021-Cryptographic Failures"
+      fix: Use SHA-256 or stronger (or Argon2/bcrypt for passwords).
+    patterns:
+      - pattern-either:
+          - pattern: hashlib.md5(...)
+          - pattern: hashlib.sha1(...)
+
+  - id: python-requests-verify-false
+    languages: [python]
+    message: TLS certificate verification disabled with verify=False (CWE-295).
+    severity: WARNING
+    metadata:
+      cwe: "CWE-295"
+      category: security
+      owasp: "A02:2021-Cryptographic Failures"
+      fix: Keep TLS verification enabled (verify=True or a valid CA bundle).
+    patterns:
+      - pattern: requests.$METHOD(..., verify=False, ...)
+
+  - id: js-eval-usage
+    languages: [javascript, typescript]
+    message: Avoid eval() in JavaScript/TypeScript to prevent code injection (CWE-95).
+    severity: ERROR
+    metadata:
+      cwe: "CWE-95"
+      category: security
+      owasp: "A03:2021-Injection"
+      fix: Replace eval() with JSON.parse() or a safe parser.
+    patterns:
+      - pattern: eval(...)
+
+  - id: js-child-process-exec
+    languages: [javascript, typescript]
+    message: child_process.exec() may enable command injection (CWE-78).
+    severity: WARNING
+    metadata:
+      cwe: "CWE-78"
+      category: security
+      owasp: "A03:2021-Injection"
+      fix: Use execFile() or spawn() with an explicit argument array and shell=false.
+    patterns:
+      - pattern-either:
+          - pattern: child_process.exec(...)
+          - pattern: exec($CMD)
