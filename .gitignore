@@ -1,0 +1,43 @@
+# Secrets and environment
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+dist/
+build/
+
+# Local data and caches
+data/
+chroma_db/
+*.sqlite3
+*.db
+tmp/
+.reposhield_tmp/
+
+# Generated golden fixtures (recreated deterministically via scripts/generate_golden_dataset.py)
+datasets/golden/fixtures/
+
+# Generated audit outputs (keep committed samples under reports/samples/)
+reports/audits/
+reports/samples/audits/
+reports/evaluation/latest*.json
+reports/evaluation/runs/
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.log

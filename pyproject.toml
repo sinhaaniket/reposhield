@@ -1,0 +1,25 @@
+[project]
+name = "reposhield"
+version = "0.1.0"
+description = "Agentic Repository Security & Dependency Auditor powered by LangGraph, MCP, RAG, RDFLib, and deterministic security scanners."
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+testpaths = ["backend/tests"]
+pythonpath = ["backend"]
+asyncio_mode = "auto"
+addopts = "-q --tb=short"
+markers = [
+    "integration: tests requiring local scanner binaries or MCP stdio subprocess",
+    "evaluation: golden dataset evaluation and regression tests",
+    "live: tests requiring external network, Gemini API, or MongoDB Atlas",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+src = ["backend"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+ignore = ["E501", "B008"]

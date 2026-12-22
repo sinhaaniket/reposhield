@@ -1,0 +1,40 @@
+# Core API & config
+fastapi>=0.115.0,<1.0.0
+uvicorn[standard]>=0.30.0,<1.0.0
+pydantic>=2.9.0,<3.0.0
+pydantic-settings>=2.5.0,<3.0.0
+python-dotenv>=1.0.1,<2.0.0
+httpx>=0.27.0,<1.0.0
+
+# Agent orchestration (LangGraph)
+langgraph>=0.2.50,<1.0.0
+langchain-core>=0.3.15,<1.0.0
+
+# Google Gemini (official SDK)
+google-genai>=1.0.0,<2.0.0
+
+# MCP (official Python SDK)
+mcp>=1.2.0,<2.0.0
+
+# Database (MongoDB Atlas)
+pymongo>=4.9.0,<5.0.0
+
+# RAG & Embeddings
+chromadb>=0.5.20,<2.0.0
+sentence-transformers>=3.3.0,<6.0.0
+
+# Knowledge Graph / Ontology
+rdflib>=7.0.0,<8.0.0
+
+# Utilities
+pyyaml>=6.0.2,<7.0.0
+tomli>=2.0.1,<3.0.0; python_version < "3.11"
+jinja2>=3.1.4,<4.0.0
+markdown>=3.7,<4.0.0
+tenacity>=9.0.0,<10.0.0
+packaging>=24.1,<26.0
+
+# Testing & quality
+pytest>=8.3.0,<9.0.0
+pytest-asyncio>=0.24.0,<1.0.0
+ruff>=0.7.0,<1.0.0
