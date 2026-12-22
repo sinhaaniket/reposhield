@@ -1,0 +1,465 @@
+{
+  "timestamp": "2026-12-22T20:05:57.515165+00:00",
+  "scanners_requested": [
+    "semgrep",
+    "gitleaks",
+    "osv-scanner",
+    "trivy"
+  ],
+  "metrics": {
+    "tp": 18,
+    "fp": 0,
+    "tn": 13,
+    "fn": 1,
+    "precision": 1.0,
+    "recall": 0.9474,
+    "f1": 0.973,
+    "false_positive_rate": 0.0,
+    "accuracy": 0.9688,
+    "vulnerability_detection_accuracy": 0.9615,
+    "dependency_detection_accuracy": 1.0,
+    "tool_execution_success_rate": 1.0,
+    "tool_unavailable_count": 0,
+    "cases_total": 32,
+    "cases_evaluated": 32,
+    "cases_skipped_unavailable": 0
+  },
+  "rag_evaluation": {},
+  "cases": [
+    {
+      "case_id": "sast_01_python_sqli",
+      "case_type": "vulnerable_code",
+      "expect_finding": true,
+      "actual_count": 1,
+      "matched_category": true,
+      "matched_cwe": true,
+      "matched_package": true,
+      "outcome": "tp",
+      "scanners": {
+        "semgrep": "success"
+      }
+    },
+    {
+      "case_id": "sast_02_python_shell_true",
+      "case_type": "vulnerable_code",
+      "expect_finding": true,
+      "actual_count": 1,
+      "matched_category": true,
+      "matched_cwe": true,
+      "matched_package": true,
+      "outcome": "tp",
+      "scanners": {
+        "semgrep": "success"
+      }
+    },
+    {
+      "case_id": "sast_03_python_eval",
+      "case_type": "vulnerable_code",
+      "expect_finding": true,
+      "actual_count": 1,
+      "matched_category": true,
+      "matched_cwe": true,
+      "matched_package": true,
+      "outcome": "tp",
+      "scanners": {
+        "semgrep": "success"
+      }
+    },
+    {
+      "case_id": "sast_04_python_exec",
+      "case_type": "vulnerable_code",
+      "expect_finding": true,
+      "actual_count": 1,
+      "matched_category": true,
+      "matched_cwe": true,
+      "matched_package": true,
+      "outcome": "tp",
+      "scanners": {
+        "semgrep": "success"
+      }
+    },
+    {
+      "case_id": "sast_05_python_pickle",
+      "case_type": "vulnerable_code",
+      "expect_finding": true,
+      "actual_count": 1,
+      "matched_category": true,
+      "matched_cwe": true,
+      "matched_package": true,
+      "outcome": "tp",
+      "scanners": {
+        "semgrep": "success"
+      }
+    },
+    {
+      "case_id": "sast_06_python_yaml_unsafe",
+      "case_type": "vulnerable_code",
+      "expect_finding": true,
+      "actual_count": 1,
+      "matched_category": true,
+      "matched_cwe": true,
+      "matched_package": true,
+      "outcome": "tp",
+      "scanners": {
+        "semgrep": "success"
+      }
+    },
+    {
+      "case_id": "sast_07_python_weak_md5",
+      "case_type": "vulnerable_code",
+      "expect_finding": true,
+      "actual_count": 1,
+      "matched_category": true,
+      "matched_cwe": true,
+      "matched_package": true,
+      "outcome": "tp",
+      "scanners": {
+        "semgrep": "success"
+      }
+    },
+    {
+      "case_id": "sast_08_python_tls_verify_false",
+      "case_type": "vulnerable_code",
+      "expect_finding": true,
+      "actual_count": 1,
+      "matched_category": true,
+      "matched_cwe": true,
+      "matched_package": true,
+      "outcome": "tp",
+      "scanners": {
+        "semgrep": "success"
+      }
+    },
+    {
+      "case_id": "sast_09_js_eval",
+      "case_type": "vulnerable_code",
+      "expect_finding": true,
+      "actual_count": 1,
+      "matched_category": true,
+      "matched_cwe": true,
+      "matched_package": true,
+      "outcome": "tp",
+      "scanners": {
+        "semgrep": "success"
+      }
+    },
+    {
+      "case_id": "safe_01_python_param_sql",
+      "case_type": "safe_code",
+      "expect_finding": false,
+      "actual_count": 0,
+      "matched_category": true,
+      "matched_cwe": true,
+      "matched_package": true,
+      "outcome": "tn",
+      "scanners": {
+        "gitleaks": "success",
+        "semgrep": "success"
+      }
+    },
+    {
+      "case_id": "safe_02_python_shell_false",
+      "case_type": "safe_code",
+      "expect_finding": false,
+      "actual_count": 0,
+      "matched_category": true,
+      "matched_cwe": true,
+      "matched_package": true,
+      "outcome": "tn",
+      "scanners": {
+        "gitleaks": "success",
+        "semgrep": "success"
+      }
+    },
+    {
+      "case_id": "safe_03_python_json_loads",
+      "case_type": "safe_code",
+      "expect_finding": false,
+      "actual_count": 0,
+      "matched_category": true,
+      "matched_cwe": true,
+      "matched_package": true,
+      "outcome": "tn",
+      "scanners": {
+        "gitleaks": "success",
+        "semgrep": "success"
+      }
+    },
+    {
+      "case_id": "safe_04_python_yaml_safe_load",
+      "case_type": "safe_code",
+      "expect_finding": false,
+      "actual_count": 0,
+      "matched_category": true,
+      "matched_cwe": true,
+      "matched_package": true,
+      "outcome": "tn",
+      "scanners": {
+        "gitleaks": "success",
+        "semgrep": "success"
+      }
+    },
+    {
+      "case_id": "safe_05_python_sha256",
+      "case_type": "safe_code",
+      "expect_finding": false,
+      "actual_count": 0,
+      "matched_category": true,
+      "matched_cwe": true,
+      "matched_package": true,
+      "outcome": "tn",
+      "scanners": {
+        "gitleaks": "success",
+        "semgrep": "success"
+      }
+    },
+    {
+      "case_id": "safe_06_python_tls_verify_true",
+      "case_type": "safe_code",
+      "expect_finding": false,
+      "actual_count": 0,
+      "matched_category": true,
+      "matched_cwe": true,
+      "matched_package": true,
+      "outcome": "tn",
+      "scanners": {
+        "gitleaks": "success",
+        "semgrep": "success"
+      }
+    },
+    {
+      "case_id": "safe_07_js_json_parse",
+      "case_type": "safe_code",
+      "expect_finding": false,
+      "actual_count": 0,
+      "matched_category": true,
+      "matched_cwe": true,
+      "matched_package": true,
+      "outcome": "tn",
+      "scanners": {
+        "gitleaks": "success",
+        "semgrep": "success"
+      }
+    },
+    {
+      "case_id": "safe_08_python_env_config",
+      "case_type": "safe_code",
+      "expect_finding": false,
+      "actual_count": 0,
+      "matched_category": true,
+      "matched_cwe": true,
+      "matched_package": true,
+      "outcome": "tn",
+      "scanners": {
+        "gitleaks": "success",
+        "semgrep": "success"
+      }
+    },
+    {
+      "case_id": "secret_01_rsa_private_key",
+      "case_type": "secret_leak",
+      "expect_finding": true,
+      "actual_count": 1,
+      "matched_category": true,
+      "matched_cwe": true,
+      "matched_package": true,
+      "outcome": "tp",
+      "scanners": {
+        "gitleaks": "success"
+      }
+    },
+    {
+      "case_id": "secret_02_aws_access_key",
+      "case_type": "secret_leak",
+      "expect_finding": true,
+      "actual_count": 0,
+      "matched_category": false,
+      "matched_cwe": false,
+      "matched_package": true,
+      "outcome": "fn",
+      "scanners": {
+        "gitleaks": "success"
+      }
+    },
+    {
+      "case_id": "secret_03_github_token",
+      "case_type": "secret_leak",
+      "expect_finding": true,
+      "actual_count": 1,
+      "matched_category": true,
+      "matched_cwe": true,
+      "matched_package": true,
+      "outcome": "tp",
+      "scanners": {
+        "gitleaks": "success"
+      }
+    },
+    {
+      "case_id": "secret_04_stripe_live_key",
+      "case_type": "secret_leak",
+      "expect_finding": true,
+      "actual_count": 1,
+      "matched_category": true,
+      "matched_cwe": true,
+      "matched_package": true,
+      "outcome": "tp",
+      "scanners": {
+        "gitleaks": "success"
+      }
+    },
+    {
+      "case_id": "dep_vuln_01_requests",
+      "case_type": "vulnerable_dependency",
+      "expect_finding": true,
+      "actual_count": 15,
+      "matched_category": true,
+      "matched_cwe": true,
+      "matched_package": true,
+      "outcome": "tp",
+      "scanners": {
+        "osv-scanner": "success",
+        "trivy": "success"
+      }
+    },
+    {
+      "case_id": "dep_vuln_02_pyyaml",
+      "case_type": "vulnerable_dependency",
+      "expect_finding": true,
+      "actual_count": 3,
+      "matched_category": true,
+      "matched_cwe": true,
+      "matched_package": true,
+      "outcome": "tp",
+      "scanners": {
+        "osv-scanner": "success",
+        "trivy": "success"
+      }
+    },
+    {
+      "case_id": "dep_vuln_03_urllib3",
+      "case_type": "vulnerable_dependency",
+      "expect_finding": true,
+      "actual_count": 39,
+      "matched_category": true,
+      "matched_cwe": true,
+      "matched_package": true,
+      "outcome": "tp",
+      "scanners": {
+        "osv-scanner": "success",
+        "trivy": "success"
+      }
+    },
+    {
+      "case_id": "dep_vuln_04_jinja2",
+      "case_type": "vulnerable_dependency",
+      "expect_finding": true,
+      "actual_count": 18,
+      "matched_category": true,
+      "matched_cwe": true,
+      "matched_package": true,
+      "outcome": "tp",
+      "scanners": {
+        "osv-scanner": "success",
+        "trivy": "success"
+      }
+    },
+    {
+      "case_id": "dep_vuln_05_flask",
+      "case_type": "vulnerable_dependency",
+      "expect_finding": true,
+      "actual_count": 12,
+      "matched_category": true,
+      "matched_cwe": true,
+      "matched_package": true,
+      "outcome": "tp",
+      "scanners": {
+        "osv-scanner": "success",
+        "trivy": "success"
+      }
+    },
+    {
+      "case_id": "dep_vuln_06_django",
+      "case_type": "vulnerable_dependency",
+      "expect_finding": true,
+      "actual_count": 130,
+      "matched_category": true,
+      "matched_cwe": true,
+      "matched_package": true,
+      "outcome": "tp",
+      "scanners": {
+        "osv-scanner": "success",
+        "trivy": "success"
+      }
+    },
+    {
+      "case_id": "fp_01_comment_only_password",
+      "case_type": "false_positive_trap",
+      "expect_finding": false,
+      "actual_count": 0,
+      "matched_category": true,
+      "matched_cwe": true,
+      "matched_package": true,
+      "outcome": "tn",
+      "scanners": {
+        "gitleaks": "success",
+        "osv-scanner": "success"
+      }
+    },
+    {
+      "case_id": "fp_02_placeholder_env",
+      "case_type": "false_positive_trap",
+      "expect_finding": false,
+      "actual_count": 0,
+      "matched_category": true,
+      "matched_cwe": true,
+      "matched_package": true,
+      "outcome": "tn",
+      "scanners": {
+        "gitleaks": "success",
+        "osv-scanner": "success"
+      }
+    },
+    {
+      "case_id": "fp_03_docstring_mention",
+      "case_type": "false_positive_trap",
+      "expect_finding": false,
+      "actual_count": 0,
+      "matched_category": true,
+      "matched_cwe": true,
+      "matched_package": true,
+      "outcome": "tn",
+      "scanners": {
+        "gitleaks": "success",
+        "osv-scanner": "success"
+      }
+    },
+    {
+      "case_id": "fp_04_safe_math_module",
+      "case_type": "false_positive_trap",
+      "expect_finding": false,
+      "actual_count": 0,
+      "matched_category": true,
+      "matched_cwe": true,
+      "matched_package": true,
+      "outcome": "tn",
+      "scanners": {
+        "gitleaks": "success",
+        "osv-scanner": "success"
+      }
+    },
+    {
+      "case_id": "fp_05_clean_requirements_comment",
+      "case_type": "false_positive_trap",
+      "expect_finding": false,
+      "actual_count": 0,
+      "matched_category": true,
+      "matched_cwe": true,
+      "matched_package": true,
+      "outcome": "tn",
+      "scanners": {
+        "gitleaks": "success",
+        "osv-scanner": "success"
+      }
+    }
+  ]
+}

@@ -1,0 +1,1690 @@
+{
+  "audit_id": "sample_demo_audit",
+  "repository_url": "https://github.com/example/demo-vuln-app",
+  "generated_at": "2026-12-22T14:42:02.517475Z",
+  "status": "partial",
+  "executive_summary": "Audit of https://github.com/example/demo-vuln-app finished with status 'partial'. Identified 22 deduplicated finding(s) (risk score 100.0/100, rating: CRITICAL): 1 critical, 9 high, 12 medium, 0 low. Partial/advisory notices recorded: 1.",
+  "risk_summary": {
+    "score": 100.0,
+    "rating": "critical",
+    "total_findings": 22,
+    "confirmed_findings": 20,
+    "potential_findings": 2,
+    "needs_human_review": 2,
+    "ai_suggested_findings": 0,
+    "severity_counts": {
+      "critical": 1,
+      "high": 9,
+      "medium": 12,
+      "low": 0,
+      "info": 0,
+      "unknown": 0
+    },
+    "category_counts": {
+      "dependency": 20,
+      "secret": 2
+    }
+  },
+  "scanner_summary": {
+    "syft": "success",
+    "osv-scanner": "success",
+    "trivy": "success",
+    "semgrep": "unavailable",
+    "gitleaks": "success"
+  },
+  "ontology_summary": {
+    "triple_count": 568,
+    "entity_counts": {
+      "Repository": 1,
+      "Module": 2,
+      "File": 3,
+      "Package": 5,
+      "Vulnerability": 41,
+      "CVE": 20,
+      "CWE": 15,
+      "SecurityFinding": 22,
+      "DependencyRelationship": 5
+    },
+    "turtle_path": "D:\\RepoShield\\reports\\samples\\ontology\\sample_demo_audit.ttl"
+  },
+  "top_risks": [
+    "[CRITICAL] pyyaml 5.3.1 (CVE-2020-14343) (requirements.txt)",
+    "[HIGH] Hardcoded secret (private-key) (demo_key.pem)",
+    "[HIGH] Hardcoded secret (private-key) (demo_key.pem)",
+    "[HIGH] requests 2.19.1 (CVE-2018-18074) (requirements.txt)",
+    "[HIGH] urllib3 1.23.0 (CVE-2019-11324) (requirements.txt)"
+  ],
+  "recommendations": [
+    "Upgrade pyyaml from 5.3.1 to 5.4 or later.",
+    "Remove the secret from source control, rotate/revoke it immediately, and load credentials from environment variables or a secret manager.",
+    "Remove secret from repository, rotate immediately, and use environment variables or a secret manager.",
+    "Upgrade requests from 2.19.1 to c45d7c49ea75133e52ab22a8e9e13173938e36ff or later.",
+    "Upgrade urllib3 from 1.23.0 to 1.24.2 or later.",
+    "Upgrade urllib3 from 1.23.0 to 644124ecd0b6e417c527191f866daa05a5a2056d or later.",
+    "Upgrade urllib3 from 1.23.0 to 2.7.0 or later.",
+    "Upgrade urllib3 from 1.23.0 to 2.6.0 or later."
+  ],
+  "report_data": {
+    "repository": {
+      "repository_url": "https://github.com/example/demo-vuln-app",
+      "owner": "",
+      "name": "demo_vuln_app",
+      "commit_sha": "",
+      "total_files": 3,
+      "total_size_bytes": 220,
+      "languages": {
+        "Python": 1
+      },
+      "frameworks": [],
+      "dependency_manifests": [
+        {
+          "path": "requirements.txt",
+          "ecosystem": "PyPI",
+          "manifest_type": "requirements.txt",
+          "is_lockfile": false
+        }
+      ],
+      "config_files": [],
+      "entry_points": [
+        "app.py"
+      ],
+      "important_modules": [
+        "(root)"
+      ],
+      "summary": "Indexed 3 files (0.2 KB). Primary languages: Python. Discovered 1 dependency manifest/lock file(s)."
+    },
+    "sbom": {
+      "generated": true,
+      "total_packages": 3,
+      "ecosystems": {
+        "PyPI": 2,
+        "unknown": 1
+      },
+      "sbom_path": "D:\\RepoShield\\reports\\samples\\audits\\demo_vuln_app_sbom.cdx.json"
+    },
+    "validated_findings": [
+      {
+        "finding": {
+          "finding_id": "osv-375603724cf8",
+          "fingerprint": "375603724cf87c1f4a4a",
+          "title": "pyyaml 5.3.1 (CVE-2020-14343)",
+          "description": "A vulnerability was discovered in the PyYAML library in versions before 5.4, where it is susceptible to arbitrary code execution when it processes untrusted YAML files through the full_load method or with the FullLoader loader. Applications that use the library to process untrusted input may be vulnerable to this flaw. This flaw allows an attacker to execute arbitrary code on the system by abusing the python/object/new constructor. This flaw is due to an incomplete fix for CVE-2020-1747.",
+          "category": "dependency",
+          "severity": "critical",
+          "source": "osv-scanner",
+          "rule_id": "PYSEC-2021-142",
+          "file_path": "requirements.txt",
+          "start_line": null,
+          "end_line": null,
+          "code_snippet": "",
+          "cwe_ids": [
+            "CWE-20"
+          ],
+          "cve_ids": [
+            "CVE-2020-14343"
+          ],
+          "ghsa_ids": [
+            "GHSA-8q59-q68h-6hv4"
+          ],
+          "dependency": {
+            "package_name": "pyyaml",
+            "installed_version": "5.3.1",
+            "vulnerable_version_range": ">=0, <5.4",
+            "fixed_version": "5.4",
+            "ecosystem": "PyPI",
+            "dependency_type": "direct",
+            "cve_ids": [
+              "CVE-2020-14343"
+            ],
+            "ghsa_ids": [
+              "GHSA-8q59-q68h-6hv4"
+            ],
+            "references": [
+              "https://access.redhat.com/security/cve/CVE-2020-14343",
+              "https://bugzilla.redhat.com/show_bug.cgi?id=1860466",
+              "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2020-14343",
+              "https://errata.almalinux.org/8/ALSA-2021-2583.html",
+              "https://errata.rockylinux.org/RLSA-2021:2583",
+              "https://github.com/SeldonIO/seldon-core/issues/2252"
+            ]
+          },
+          "evidence": {
+            "osv_id": "PYSEC-2021-142",
+            "aliases": [
+              "CVE-2020-14343",
+              "GHSA-8q59-q68h-6hv4"
+            ],
+            "manifest": "requirements.txt"
+          },
+          "remediation": "Upgrade pyyaml from 5.3.1 to 5.4 or later.",
+          "is_ai_suggested": false,
+          "scanner_sources": [
+            "osv-scanner",
+            "trivy"
+          ]
+        },
+        "validation_status": "confirmed",
+        "confidence": 0.95,
+        "validation_notes": "Corroborated by 2 scanner(s) against vulnerability advisory metadata.",
+        "ai_explanation": "A vulnerability was discovered in the PyYAML library in versions before 5.4, where it is susceptible to arbitrary code execution when it processes untrusted YAML files through the full_load method or with the FullLoader loader. Applications that use the library to process untrusted input may be vulnerable to this flaw. This flaw allows an attacker to execute arbitrary code on the system by abusing the python/object/new constructor. This flaw is due to an incomplete fix for CVE-2020-1747.",
+        "remediation_suggestion": "Upgrade pyyaml from 5.3.1 to 5.4 or later.",
+        "references": [
+          "https://access.redhat.com/security/cve/CVE-2020-14343",
+          "https://bugzilla.redhat.com/show_bug.cgi?id=1860466",
+          "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2020-14343",
+          "https://errata.almalinux.org/8/ALSA-2021-2583.html",
+          "https://errata.rockylinux.org/RLSA-2021:2583"
+        ],
+        "duplicate_of": [],
+        "code_path_relevant": true,
+        "needs_human_review": false
+      },
+      {
+        "finding": {
+          "finding_id": "gitleaks-08b7390fabd9",
+          "fingerprint": "08b7390fabd9c961849f",
+          "title": "Hardcoded secret (private-key)",
+          "description": "Identified a Private Key, which may compromise cryptographic security and sensitive data encryption. Redacted preview: REDACTED",
+          "category": "secret",
+          "severity": "high",
+          "source": "gitleaks",
+          "rule_id": "private-key",
+          "file_path": "demo_key.pem",
+          "start_line": 1,
+          "end_line": 3,
+          "code_snippet": "",
+          "cwe_ids": [
+            "CWE-798"
+          ],
+          "cve_ids": [],
+          "ghsa_ids": [],
+          "dependency": null,
+          "evidence": {
+            "rule_id": "private-key",
+            "entropy": 4.305809,
+            "fingerprint": "C:/Users/WIN/AppData/Local/Temp/reposhield_sample_5_0g358f/demo_vuln_app/demo_key.pem:private-key:1"
+          },
+          "remediation": "Remove the secret from source control, rotate/revoke it immediately, and load credentials from environment variables or a secret manager.",
+          "is_ai_suggested": false,
+          "scanner_sources": [
+            "gitleaks"
+          ]
+        },
+        "validation_status": "potential",
+        "confidence": 0.78,
+        "validation_notes": "Secret detected by deterministic pattern/entropy scanner; rotate if real.",
+        "ai_explanation": "Identified a Private Key, which may compromise cryptographic security and sensitive data encryption. Redacted preview: REDACTED",
+        "remediation_suggestion": "Remove the secret from source control, rotate/revoke it immediately, and load credentials from environment variables or a secret manager.",
+        "references": [],
+        "duplicate_of": [],
+        "code_path_relevant": true,
+        "needs_human_review": true
+      },
+      {
+        "finding": {
+          "finding_id": "trivy-9a32d0d51e7b",
+          "fingerprint": "9a32d0d51e7b5a405990",
+          "title": "Hardcoded secret (private-key)",
+          "description": "Trivy detected a secret matching rule 'private-key'. Value redacted.",
+          "category": "secret",
+          "severity": "high",
+          "source": "trivy",
+          "rule_id": "private-key",
+          "file_path": "demo_key.pem",
+          "start_line": 2,
+          "end_line": null,
+          "code_snippet": "",
+          "cwe_ids": [
+            "CWE-798"
+          ],
+          "cve_ids": [],
+          "ghsa_ids": [],
+          "dependency": null,
+          "evidence": {
+            "rule_id": "private-key",
+            "category": "AsymmetricPrivateKey"
+          },
+          "remediation": "Remove secret from repository, rotate immediately, and use environment variables or a secret manager.",
+          "is_ai_suggested": false,
+          "scanner_sources": [
+            "trivy"
+          ]
+        },
+        "validation_status": "potential",
+        "confidence": 0.78,
+        "validation_notes": "Secret detected by deterministic pattern/entropy scanner; rotate if real.",
+        "ai_explanation": "Trivy detected a secret matching rule 'private-key'. Value redacted.",
+        "remediation_suggestion": "Remove secret from repository, rotate immediately, and use environment variables or a secret manager.",
+        "references": [],
+        "duplicate_of": [],
+        "code_path_relevant": true,
+        "needs_human_review": true
+      },
+      {
+        "finding": {
+          "finding_id": "osv-4e63ca344a24",
+          "fingerprint": "4e63ca344a24bf68ba24",
+          "title": "requests 2.19.1 (CVE-2018-18074)",
+          "description": "The Requests package before 2.20.0 for Python sends an HTTP Authorization header to an http URI upon receiving a same-hostname https-to-http redirect, which makes it easier for remote attackers to discover credentials by sniffing the network.",
+          "category": "dependency",
+          "severity": "high",
+          "source": "osv-scanner",
+          "rule_id": "PYSEC-2018-28",
+          "file_path": "requirements.txt",
+          "start_line": null,
+          "end_line": null,
+          "code_snippet": "",
+          "cwe_ids": [
+            "CWE-522"
+          ],
+          "cve_ids": [
+            "CVE-2018-18074"
+          ],
+          "ghsa_ids": [
+            "GHSA-x84v-xcm2-53pg"
+          ],
+          "dependency": {
+            "package_name": "requests",
+            "installed_version": "2.19.1",
+            "vulnerable_version_range": ">=0, <c45d7c49ea75133e52ab22a8e9e13173938e36ff",
+            "fixed_version": "c45d7c49ea75133e52ab22a8e9e13173938e36ff",
+            "ecosystem": "PyPI",
+            "dependency_type": "direct",
+            "cve_ids": [
+              "CVE-2018-18074"
+            ],
+            "ghsa_ids": [
+              "GHSA-x84v-xcm2-53pg"
+            ],
+            "references": [
+              "http://docs.python-requests.org/en/master/community/updates/#release-and-version-history",
+              "http://lists.opensuse.org/opensuse-security-announce/2019-07/msg00024.html",
+              "https://access.redhat.com/errata/RHSA-2019:2035",
+              "https://access.redhat.com/errata/RHSA-2020:1605",
+              "https://access.redhat.com/security/cve/CVE-2018-18074",
+              "https://bugs.debian.org/910766"
+            ]
+          },
+          "evidence": {
+            "osv_id": "PYSEC-2018-28",
+            "aliases": [
+              "CVE-2018-18074",
+              "GHSA-x84v-xcm2-53pg"
+            ],
+            "manifest": "requirements.txt"
+          },
+          "remediation": "Upgrade requests from 2.19.1 to c45d7c49ea75133e52ab22a8e9e13173938e36ff or later.",
+          "is_ai_suggested": false,
+          "scanner_sources": [
+            "osv-scanner",
+            "trivy"
+          ]
+        },
+        "validation_status": "confirmed",
+        "confidence": 0.95,
+        "validation_notes": "Corroborated by 2 scanner(s) against vulnerability advisory metadata.",
+        "ai_explanation": "The Requests package before 2.20.0 for Python sends an HTTP Authorization header to an http URI upon receiving a same-hostname https-to-http redirect, which makes it easier for remote attackers to discover credentials by sniffing the network.",
+        "remediation_suggestion": "Upgrade requests from 2.19.1 to c45d7c49ea75133e52ab22a8e9e13173938e36ff or later.",
+        "references": [
+          "http://docs.python-requests.org/en/master/community/updates/#release-and-version-history",
+          "http://lists.opensuse.org/opensuse-security-announce/2019-07/msg00024.html",
+          "https://access.redhat.com/errata/RHSA-2019:2035",
+          "https://access.redhat.com/errata/RHSA-2020:1605",
+          "https://access.redhat.com/security/cve/CVE-2018-18074"
+        ],
+        "duplicate_of": [],
+        "code_path_relevant": true,
+        "needs_human_review": false
+      },
+      {
+        "finding": {
+          "finding_id": "osv-d8a877da8451",
+          "fingerprint": "d8a877da845116c102f1",
+          "title": "urllib3 1.23.0 (CVE-2019-11324)",
+          "description": "The urllib3 library before 1.24.2 for Python mishandles certain cases where the desired set of CA certificates is different from the OS store of CA certificates, which results in SSL connections succeeding in situations where a verification failure is the correct outcome. This is related to use of the ssl_context, ca_certs, or ca_certs_dir argument.",
+          "category": "dependency",
+          "severity": "high",
+          "source": "osv-scanner",
+          "rule_id": "PYSEC-2019-133",
+          "file_path": "requirements.txt",
+          "start_line": null,
+          "end_line": null,
+          "code_snippet": "",
+          "cwe_ids": [
+            "CWE-295"
+          ],
+          "cve_ids": [
+            "CVE-2019-11324"
+          ],
+          "ghsa_ids": [
+            "GHSA-mh33-7rrq-662w"
+          ],
+          "dependency": {
+            "package_name": "urllib3",
+            "installed_version": "1.23.0",
+            "vulnerable_version_range": ">=0, <1.24.2",
+            "fixed_version": "1.24.2",
+            "ecosystem": "PyPI",
+            "dependency_type": "transitive",
+            "cve_ids": [
+              "CVE-2019-11324"
+            ],
+            "ghsa_ids": [
+              "GHSA-mh33-7rrq-662w"
+            ],
+            "references": [
+              "http://lists.opensuse.org/opensuse-security-announce/2019-09/msg00039.html",
+              "http://lists.opensuse.org/opensuse-security-announce/2019-09/msg00041.html",
+              "http://www.openwall.com/lists/oss-security/2019/04/19/1",
+              "https://access.redhat.com/errata/RHSA-2019:3335",
+              "https://access.redhat.com/errata/RHSA-2019:3590",
+              "https://github.com/advisories/GHSA-mh33-7rrq-662w"
+            ]
+          },
+          "evidence": {
+            "osv_id": "PYSEC-2019-133",
+            "aliases": [
+              "CVE-2019-11324",
+              "GHSA-mh33-7rrq-662w"
+            ],
+            "manifest": "requirements.txt"
+          },
+          "remediation": "Upgrade urllib3 from 1.23.0 to 1.24.2 or later.",
+          "is_ai_suggested": false,
+          "scanner_sources": [
+            "osv-scanner"
+          ]
+        },
+        "validation_status": "confirmed",
+        "confidence": 0.88,
+        "validation_notes": "Matched vulnerability advisory ID from dependency scanner.",
+        "ai_explanation": "The urllib3 library before 1.24.2 for Python mishandles certain cases where the desired set of CA certificates is different from the OS store of CA certificates, which results in SSL connections succeeding in situations where a verification failure is the correct outcome. This is related to use of the ssl_context, ca_certs, or ca_certs_dir argument.",
+        "remediation_suggestion": "Upgrade urllib3 from 1.23.0 to 1.24.2 or later.",
+        "references": [
+          "http://lists.opensuse.org/opensuse-security-announce/2019-09/msg00039.html",
+          "http://lists.opensuse.org/opensuse-security-announce/2019-09/msg00041.html",
+          "http://www.openwall.com/lists/oss-security/2019/04/19/1",
+          "https://access.redhat.com/errata/RHSA-2019:3335",
+          "https://access.redhat.com/errata/RHSA-2019:3590"
+        ],
+        "duplicate_of": [],
+        "code_path_relevant": true,
+        "needs_human_review": false
+      },
+      {
+        "finding": {
+          "finding_id": "osv-b8c2092f2ac7",
+          "fingerprint": "b8c2092f2ac78274b8b9",
+          "title": "urllib3 1.23.0 (CVE-2023-43804)",
+          "description": "urllib3 is a user-friendly HTTP client library for Python. urllib3 doesn't treat the `Cookie` HTTP header special or provide any helpers for managing cookies over HTTP, that is the responsibility of the user. However, it is possible for a user to specify a `Cookie` header and unknowingly leak information via HTTP redirects to a different origin if that user doesn't disable redirects explicitly. This issue has been patched in urllib3 version 1.26.17 or 2.0.5.",
+          "category": "dependency",
+          "severity": "high",
+          "source": "osv-scanner",
+          "rule_id": "PYSEC-2023-192",
+          "file_path": "requirements.txt",
+          "start_line": null,
+          "end_line": null,
+          "code_snippet": "",
+          "cwe_ids": [
+            "CWE-200"
+          ],
+          "cve_ids": [
+            "CVE-2023-43804"
+          ],
+          "ghsa_ids": [
+            "GHSA-v845-jxx5-vc9f"
+          ],
+          "dependency": {
+            "package_name": "urllib3",
+            "installed_version": "1.23.0",
+            "vulnerable_version_range": ">=0, <644124ecd0b6e417c527191f866daa05a5a2056d",
+            "fixed_version": "644124ecd0b6e417c527191f866daa05a5a2056d",
+            "ecosystem": "PyPI",
+            "dependency_type": "transitive",
+            "cve_ids": [
+              "CVE-2023-43804"
+            ],
+            "ghsa_ids": [
+              "GHSA-v845-jxx5-vc9f"
+            ],
+            "references": [
+              "https://github.com/pypa/advisory-database/tree/main/vulns/urllib3/PYSEC-2023-192.yaml",
+              "https://github.com/urllib3/urllib3/commit/01220354d389cd05474713f8c982d05c9b17aafb",
+              "https://github.com/urllib3/urllib3/commit/644124ecd0b6e417c527191f866daa05a5a2056d",
+              "https://github.com/urllib3/urllib3/security/advisories/GHSA-v845-jxx5-vc9f",
+              "https://lists.debian.org/debian-lts-announce/2023/10/msg00012.html",
+              "https://nvd.nist.gov/vuln/detail/CVE-2023-43804"
+            ]
+          },
+          "evidence": {
+            "osv_id": "PYSEC-2023-192",
+            "aliases": [
+              "CVE-2023-43804",
+              "GHSA-v845-jxx5-vc9f"
+            ],
+            "manifest": "requirements.txt"
+          },
+          "remediation": "Upgrade urllib3 from 1.23.0 to 644124ecd0b6e417c527191f866daa05a5a2056d or later.",
+          "is_ai_suggested": false,
+          "scanner_sources": [
+            "osv-scanner"
+          ]
+        },
+        "validation_status": "confirmed",
+        "confidence": 0.88,
+        "validation_notes": "Matched vulnerability advisory ID from dependency scanner.",
+        "ai_explanation": "urllib3 is a user-friendly HTTP client library for Python. urllib3 doesn't treat the `Cookie` HTTP header special or provide any helpers for managing cookies over HTTP, that is the responsibility of the user. However, it is possible for a user to specify a `Cookie` header and unknowingly leak information via HTTP redirects to a different origin if that user doesn't disable redirects explicitly. This issue has been patched in urllib3 version 1.26.17 or 2.0.5.",
+        "remediation_suggestion": "Upgrade urllib3 from 1.23.0 to 644124ecd0b6e417c527191f866daa05a5a2056d or later.",
+        "references": [
+          "https://github.com/pypa/advisory-database/tree/main/vulns/urllib3/PYSEC-2023-192.yaml",
+          "https://github.com/urllib3/urllib3/commit/01220354d389cd05474713f8c982d05c9b17aafb",
+          "https://github.com/urllib3/urllib3/commit/644124ecd0b6e417c527191f866daa05a5a2056d",
+          "https://github.com/urllib3/urllib3/security/advisories/GHSA-v845-jxx5-vc9f",
+          "https://lists.debian.org/debian-lts-announce/2023/10/msg00012.html"
+        ],
+        "duplicate_of": [],
+        "code_path_relevant": true,
+        "needs_human_review": false
+      },
+      {
+        "finding": {
+          "finding_id": "osv-14f94a5cf2be",
+          "fingerprint": "14f94a5cf2be8e370fdb",
+          "title": "urllib3 1.23.0 (CVE-2026-44431)",
+          "description": "urllib3 is an HTTP client library for Python. From 1.23 to before 2.7.0, cross-origin redirects followed from the low-level API via ProxyManager.connection_from_url().urlopen(..., assert_same_host=False) still forward these sensitive headers. This vulnerability is fixed in 2.7.0.",
+          "category": "dependency",
+          "severity": "high",
+          "source": "osv-scanner",
+          "rule_id": "PYSEC-2026-141",
+          "file_path": "requirements.txt",
+          "start_line": null,
+          "end_line": null,
+          "code_snippet": "",
+          "cwe_ids": [
+            "CWE-200"
+          ],
+          "cve_ids": [
+            "CVE-2026-44431"
+          ],
+          "ghsa_ids": [
+            "GHSA-qccp-gfcp-xxvc"
+          ],
+          "dependency": {
+            "package_name": "urllib3",
+            "installed_version": "1.23.0",
+            "vulnerable_version_range": ">=1.23, <2.7.0",
+            "fixed_version": "2.7.0",
+            "ecosystem": "PyPI",
+            "dependency_type": "transitive",
+            "cve_ids": [
+              "CVE-2026-44431"
+            ],
+            "ghsa_ids": [
+              "GHSA-qccp-gfcp-xxvc"
+            ],
+            "references": [
+              "https://github.com/urllib3/urllib3",
+              "https://github.com/urllib3/urllib3/security/advisories/GHSA-qccp-gfcp-xxvc",
+              "https://nvd.nist.gov/vuln/detail/CVE-2026-44431"
+            ]
+          },
+          "evidence": {
+            "osv_id": "PYSEC-2026-141",
+            "aliases": [
+              "CVE-2026-44431",
+              "GHSA-qccp-gfcp-xxvc"
+            ],
+            "manifest": "requirements.txt"
+          },
+          "remediation": "Upgrade urllib3 from 1.23.0 to 2.7.0 or later.",
+          "is_ai_suggested": false,
+          "scanner_sources": [
+            "osv-scanner"
+          ]
+        },
+        "validation_status": "confirmed",
+        "confidence": 0.88,
+        "validation_notes": "Matched vulnerability advisory ID from dependency scanner.",
+        "ai_explanation": "urllib3 is an HTTP client library for Python. From 1.23 to before 2.7.0, cross-origin redirects followed from the low-level API via ProxyManager.connection_from_url().urlopen(..., assert_same_host=False) still forward these sensitive headers. This vulnerability is fixed in 2.7.0.",
+        "remediation_suggestion": "Upgrade urllib3 from 1.23.0 to 2.7.0 or later.",
+        "references": [
+          "https://github.com/urllib3/urllib3",
+          "https://github.com/urllib3/urllib3/security/advisories/GHSA-qccp-gfcp-xxvc",
+          "https://nvd.nist.gov/vuln/detail/CVE-2026-44431"
+        ],
+        "duplicate_of": [],
+        "code_path_relevant": true,
+        "needs_human_review": false
+      },
+      {
+        "finding": {
+          "finding_id": "osv-19d15be0178b",
+          "fingerprint": "19d15be0178baaf491cf",
+          "title": "urllib3 1.23.0 (CVE-2025-66471)",
+          "description": "urllib3 streaming API improperly handles highly compressed data",
+          "category": "dependency",
+          "severity": "high",
+          "source": "osv-scanner",
+          "rule_id": "PYSEC-2026-1994",
+          "file_path": "requirements.txt",
+          "start_line": null,
+          "end_line": null,
+          "code_snippet": "",
+          "cwe_ids": [
+            "CWE-409"
+          ],
+          "cve_ids": [
+            "CVE-2025-66471"
+          ],
+          "ghsa_ids": [
+            "GHSA-2xpw-w6gg-jr37"
+          ],
+          "dependency": {
+            "package_name": "urllib3",
+            "installed_version": "1.23.0",
+            "vulnerable_version_range": ">=1.0, <2.6.0",
+            "fixed_version": "2.6.0",
+            "ecosystem": "PyPI",
+            "dependency_type": "transitive",
+            "cve_ids": [
+              "CVE-2025-66471"
+            ],
+            "ghsa_ids": [
+              "GHSA-2xpw-w6gg-jr37"
+            ],
+            "references": [
+              "https://github.com/advisories/GHSA-2xpw-w6gg-jr37",
+              "https://github.com/urllib3/urllib3",
+              "https://github.com/urllib3/urllib3/commit/c19571de34c47de3a766541b041637ba5f716ed7",
+              "https://github.com/urllib3/urllib3/commit/d0fde3672e4a4093f7587858dccfc298eb66e46c",
+              "https://github.com/urllib3/urllib3/security/advisories/GHSA-2xpw-w6gg-jr37",
+              "https://nvd.nist.gov/vuln/detail/CVE-2025-66471"
+            ]
+          },
+          "evidence": {
+            "osv_id": "PYSEC-2026-1994",
+            "aliases": [
+              "CVE-2025-66471",
+              "GHSA-2xpw-w6gg-jr37"
+            ],
+            "manifest": "requirements.txt"
+          },
+          "remediation": "Upgrade urllib3 from 1.23.0 to 2.6.0 or later.",
+          "is_ai_suggested": false,
+          "scanner_sources": [
+            "osv-scanner"
+          ]
+        },
+        "validation_status": "confirmed",
+        "confidence": 0.88,
+        "validation_notes": "Matched vulnerability advisory ID from dependency scanner.",
+        "ai_explanation": "urllib3 streaming API improperly handles highly compressed data",
+        "remediation_suggestion": "Upgrade urllib3 from 1.23.0 to 2.6.0 or later.",
+        "references": [
+          "https://github.com/advisories/GHSA-2xpw-w6gg-jr37",
+          "https://github.com/urllib3/urllib3",
+          "https://github.com/urllib3/urllib3/commit/c19571de34c47de3a766541b041637ba5f716ed7",
+          "https://github.com/urllib3/urllib3/commit/d0fde3672e4a4093f7587858dccfc298eb66e46c",
+          "https://github.com/urllib3/urllib3/security/advisories/GHSA-2xpw-w6gg-jr37"
+        ],
+        "duplicate_of": [],
+        "code_path_relevant": true,
+        "needs_human_review": false
+      },
+      {
+        "finding": {
+          "finding_id": "osv-afce78869716",
+          "fingerprint": "afce788697169f25fd63",
+          "title": "urllib3 1.23.0 (CVE-2026-21441)",
+          "description": "Decompression-bomb safeguards bypassed when following HTTP redirects (streaming API)",
+          "category": "dependency",
+          "severity": "high",
+          "source": "osv-scanner",
+          "rule_id": "PYSEC-2026-1996",
+          "file_path": "requirements.txt",
+          "start_line": null,
+          "end_line": null,
+          "code_snippet": "",
+          "cwe_ids": [
+            "CWE-409"
+          ],
+          "cve_ids": [
+            "CVE-2026-21441"
+          ],
+          "ghsa_ids": [
+            "GHSA-38jv-5279-wg99"
+          ],
+          "dependency": {
+            "package_name": "urllib3",
+            "installed_version": "1.23.0",
+            "vulnerable_version_range": ">=1.22, <2.6.3",
+            "fixed_version": "2.6.3",
+            "ecosystem": "PyPI",
+            "dependency_type": "transitive",
+            "cve_ids": [
+              "CVE-2026-21441"
+            ],
+            "ghsa_ids": [
+              "GHSA-38jv-5279-wg99"
+            ],
+            "references": [
+              "https://github.com/urllib3/urllib3",
+              "https://github.com/urllib3/urllib3/commit/8864ac407bba8607950025e0979c4c69bc7abc7b",
+              "https://github.com/urllib3/urllib3/security/advisories/GHSA-38jv-5279-wg99",
+              "https://lists.debian.org/debian-lts-announce/2026/01/msg00017.html",
+              "https://nvd.nist.gov/vuln/detail/CVE-2026-21441"
+            ]
+          },
+          "evidence": {
+            "osv_id": "PYSEC-2026-1996",
+            "aliases": [
+              "CVE-2026-21441",
+              "GHSA-38jv-5279-wg99"
+            ],
+            "manifest": "requirements.txt"
+          },
+          "remediation": "Upgrade urllib3 from 1.23.0 to 2.6.3 or later.",
+          "is_ai_suggested": false,
+          "scanner_sources": [
+            "osv-scanner"
+          ]
+        },
+        "validation_status": "confirmed",
+        "confidence": 0.88,
+        "validation_notes": "Matched vulnerability advisory ID from dependency scanner.",
+        "ai_explanation": "Decompression-bomb safeguards bypassed when following HTTP redirects (streaming API)",
+        "remediation_suggestion": "Upgrade urllib3 from 1.23.0 to 2.6.3 or later.",
+        "references": [
+          "https://github.com/urllib3/urllib3",
+          "https://github.com/urllib3/urllib3/commit/8864ac407bba8607950025e0979c4c69bc7abc7b",
+          "https://github.com/urllib3/urllib3/security/advisories/GHSA-38jv-5279-wg99",
+          "https://lists.debian.org/debian-lts-announce/2026/01/msg00017.html",
+          "https://nvd.nist.gov/vuln/detail/CVE-2026-21441"
+        ],
+        "duplicate_of": [],
+        "code_path_relevant": true,
+        "needs_human_review": false
+      },
+      {
+        "finding": {
+          "finding_id": "osv-11abd5499f83",
+          "fingerprint": "11abd5499f836ee591b6",
+          "title": "urllib3 1.23.0 (CVE-2026-97689)",
+          "description": "urllib3: HTTPResponse.stream()/read_chunked() buffers an unbounded chunk-size line into memory",
+          "category": "dependency",
+          "severity": "high",
+          "source": "osv-scanner",
+          "rule_id": "PYSEC-2026-4177",
+          "file_path": "requirements.txt",
+          "start_line": null,
+          "end_line": null,
+          "code_snippet": "",
+          "cwe_ids": [
+            "CWE-770"
+          ],
+          "cve_ids": [
+            "CVE-2026-97689"
+          ],
+          "ghsa_ids": [
+            "GHSA-vxq7-64xx-v4gw"
+          ],
+          "dependency": {
+            "package_name": "urllib3",
+            "installed_version": "1.23.0",
+            "vulnerable_version_range": ">=1.10.3, <2.8.0",
+            "fixed_version": "2.8.0",
+            "ecosystem": "PyPI",
+            "dependency_type": "transitive",
+            "cve_ids": [
+              "CVE-2026-97689"
+            ],
+            "ghsa_ids": [
+              "GHSA-vxq7-64xx-v4gw"
+            ],
+            "references": [
+              "https://github.com/urllib3/urllib3",
+              "https://github.com/urllib3/urllib3/commit/cd770b059b543be29298ea5c52afb0b1b090f5ed",
+              "https://github.com/urllib3/urllib3/releases/tag/2.8.0",
+              "https://github.com/urllib3/urllib3/security/advisories/GHSA-vxq7-64xx-v4gw",
+              "https://nvd.nist.gov/vuln/detail/CVE-2026-97689"
+            ]
+          },
+          "evidence": {
+            "osv_id": "PYSEC-2026-4177",
+            "aliases": [
+              "CVE-2026-97689",
+              "GHSA-vxq7-64xx-v4gw"
+            ],
+            "manifest": "requirements.txt"
+          },
+          "remediation": "Upgrade urllib3 from 1.23.0 to 2.8.0 or later.",
+          "is_ai_suggested": false,
+          "scanner_sources": [
+            "osv-scanner"
+          ]
+        },
+        "validation_status": "confirmed",
+        "confidence": 0.88,
+        "validation_notes": "Matched vulnerability advisory ID from dependency scanner.",
+        "ai_explanation": "urllib3: HTTPResponse.stream()/read_chunked() buffers an unbounded chunk-size line into memory",
+        "remediation_suggestion": "Upgrade urllib3 from 1.23.0 to 2.8.0 or later.",
+        "references": [
+          "https://github.com/urllib3/urllib3",
+          "https://github.com/urllib3/urllib3/commit/cd770b059b543be29298ea5c52afb0b1b090f5ed",
+          "https://github.com/urllib3/urllib3/releases/tag/2.8.0",
+          "https://github.com/urllib3/urllib3/security/advisories/GHSA-vxq7-64xx-v4gw",
+          "https://nvd.nist.gov/vuln/detail/CVE-2026-97689"
+        ],
+        "duplicate_of": [],
+        "code_path_relevant": true,
+        "needs_human_review": false
+      },
+      {
+        "finding": {
+          "finding_id": "osv-565f6ff83dca",
+          "fingerprint": "565f6ff83dcad9723ec1",
+          "title": "requests 2.19.1 (CVE-2023-32681)",
+          "description": "Requests is a HTTP library. Since Requests 2.3.0, Requests has been leaking Proxy-Authorization headers to destination servers when redirected to an HTTPS endpoint. This is a product of how we use `rebuild_proxies` to reattach the `Proxy-Authorization` header to requests. For HTTP connections sent through the tunnel, the proxy will identify the header in the request itself and remove it prior to forwarding to the destination server. However when sent over HTTPS, the `Proxy-Authorization` header must be sent in the CONNECT request as the proxy has no visibility into the tunneled request. This results in Requests forwarding proxy credentials to the destination server unintentionally, allowing a malicious actor to potentially exfiltrate sensitive information. This issue has been patched in ve",
+          "category": "dependency",
+          "severity": "medium",
+          "source": "osv-scanner",
+          "rule_id": "PYSEC-2023-74",
+          "file_path": "requirements.txt",
+          "start_line": null,
+          "end_line": null,
+          "code_snippet": "",
+          "cwe_ids": [
+            "CWE-200"
+          ],
+          "cve_ids": [
+            "CVE-2023-32681"
+          ],
+          "ghsa_ids": [
+            "GHSA-j8r2-6x86-q33q"
+          ],
+          "dependency": {
+            "package_name": "requests",
+            "installed_version": "2.19.1",
+            "vulnerable_version_range": ">=0, <74ea7cf7a6a27a4eeb2ae24e162bcc942a6706d5",
+            "fixed_version": "74ea7cf7a6a27a4eeb2ae24e162bcc942a6706d5",
+            "ecosystem": "PyPI",
+            "dependency_type": "direct",
+            "cve_ids": [
+              "CVE-2023-32681"
+            ],
+            "ghsa_ids": [
+              "GHSA-j8r2-6x86-q33q"
+            ],
+            "references": [
+              "https://access.redhat.com/errata/RHSA-2023:4350",
+              "https://access.redhat.com/security/cve/CVE-2023-32681",
+              "https://bugzilla.redhat.com/2209469",
+              "https://bugzilla.redhat.com/show_bug.cgi?id=2209469",
+              "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2023-32681",
+              "https://github.com/psf/requests"
+            ]
+          },
+          "evidence": {
+            "osv_id": "PYSEC-2023-74",
+            "aliases": [
+              "CVE-2023-32681",
+              "GHSA-j8r2-6x86-q33q"
+            ],
+            "manifest": "requirements.txt"
+          },
+          "remediation": "Upgrade requests from 2.19.1 to 74ea7cf7a6a27a4eeb2ae24e162bcc942a6706d5 or later.",
+          "is_ai_suggested": false,
+          "scanner_sources": [
+            "osv-scanner",
+            "trivy"
+          ]
+        },
+        "validation_status": "confirmed",
+        "confidence": 0.95,
+        "validation_notes": "Corroborated by 2 scanner(s) against vulnerability advisory metadata.",
+        "ai_explanation": "Requests is a HTTP library. Since Requests 2.3.0, Requests has been leaking Proxy-Authorization headers to destination servers when redirected to an HTTPS endpoint. This is a product of how we use `rebuild_proxies` to reattach the `Proxy-Authorization` header to requests. For HTTP connections sent through the tunnel, the proxy will identify the header in the request itself and remove it prior to forwarding to the destination server. However when sent over HTTPS, the `Proxy-Authorization` header must be sent in the CONNECT request as the proxy has no visibility into the tunneled request. This results in Requests forwarding proxy credentials to the destination server unintentionally, allowing a malicious actor to potentially exfiltrate sensitive information. This issue has been patched in ve",
+        "remediation_suggestion": "Upgrade requests from 2.19.1 to 74ea7cf7a6a27a4eeb2ae24e162bcc942a6706d5 or later.",
+        "references": [
+          "https://access.redhat.com/errata/RHSA-2023:4350",
+          "https://access.redhat.com/security/cve/CVE-2023-32681",
+          "https://bugzilla.redhat.com/2209469",
+          "https://bugzilla.redhat.com/show_bug.cgi?id=2209469",
+          "https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2023-32681"
+        ],
+        "duplicate_of": [],
+        "code_path_relevant": true,
+        "needs_human_review": false
+      },
+      {
+        "finding": {
+          "finding_id": "osv-9590961cb4b3",
+          "fingerprint": "9590961cb4b309b5e25f",
+          "title": "requests 2.19.1 (CVE-2024-47081)",
+          "description": "Requests vulnerable to .netrc credentials leak via malicious URLs",
+          "category": "dependency",
+          "severity": "medium",
+          "source": "osv-scanner",
+          "rule_id": "PYSEC-2026-1872",
+          "file_path": "requirements.txt",
+          "start_line": null,
+          "end_line": null,
+          "code_snippet": "",
+          "cwe_ids": [
+            "CWE-522"
+          ],
+          "cve_ids": [
+            "CVE-2024-47081"
+          ],
+          "ghsa_ids": [
+            "GHSA-9hjg-9r4m-mvj7"
+          ],
+          "dependency": {
+            "package_name": "requests",
+            "installed_version": "2.19.1",
+            "vulnerable_version_range": ">=0, <2.32.4",
+            "fixed_version": "2.32.4",
+            "ecosystem": "PyPI",
+            "dependency_type": "direct",
+            "cve_ids": [
+              "CVE-2024-47081"
+            ],
+            "ghsa_ids": [
+              "GHSA-9hjg-9r4m-mvj7"
+            ],
+            "references": [
+              "http://seclists.org/fulldisclosure/2025/Jun/2",
+              "http://www.openwall.com/lists/oss-security/2025/06/03/11",
+              "http://www.openwall.com/lists/oss-security/2025/06/03/9",
+              "http://www.openwall.com/lists/oss-security/2025/06/04/1",
+              "http://www.openwall.com/lists/oss-security/2025/06/04/6",
+              "https://github.com/advisories/GHSA-9hjg-9r4m-mvj7"
+            ]
+          },
+          "evidence": {
+            "osv_id": "PYSEC-2026-1872",
+            "aliases": [
+              "CVE-2024-47081",
+              "GHSA-9hjg-9r4m-mvj7"
+            ],
+            "manifest": "requirements.txt"
+          },
+          "remediation": "Upgrade requests from 2.19.1 to 2.32.4 or later.",
+          "is_ai_suggested": false,
+          "scanner_sources": [
+            "osv-scanner",
+            "trivy"
+          ]
+        },
+        "validation_status": "confirmed",
+        "confidence": 0.95,
+        "validation_notes": "Corroborated by 2 scanner(s) against vulnerability advisory metadata.",
+        "ai_explanation": "Requests vulnerable to .netrc credentials leak via malicious URLs",
+        "remediation_suggestion": "Upgrade requests from 2.19.1 to 2.32.4 or later.",
+        "references": [
+          "http://seclists.org/fulldisclosure/2025/Jun/2",
+          "http://www.openwall.com/lists/oss-security/2025/06/03/11",
+          "http://www.openwall.com/lists/oss-security/2025/06/03/9",
+          "http://www.openwall.com/lists/oss-security/2025/06/04/1",
+          "http://www.openwall.com/lists/oss-security/2025/06/04/6"
+        ],
+        "duplicate_of": [],
+        "code_path_relevant": true,
+        "needs_human_review": false
+      },
+      {
+        "finding": {
+          "finding_id": "osv-59b0ee0b8d2e",
+          "fingerprint": "59b0ee0b8d2e0285cfb4",
+          "title": "requests 2.19.1 (CVE-2024-35195)",
+          "description": "Requests `Session` object does not verify requests after making first request with verify=False",
+          "category": "dependency",
+          "severity": "medium",
+          "source": "osv-scanner",
+          "rule_id": "PYSEC-2026-1873",
+          "file_path": "requirements.txt",
+          "start_line": null,
+          "end_line": null,
+          "code_snippet": "",
+          "cwe_ids": [
+            "CWE-670"
+          ],
+          "cve_ids": [
+            "CVE-2024-35195"
+          ],
+          "ghsa_ids": [
+            "GHSA-9wx4-h78v-vm56"
+          ],
+          "dependency": {
+            "package_name": "requests",
+            "installed_version": "2.19.1",
+            "vulnerable_version_range": ">=0, <2.32.0",
+            "fixed_version": "2.32.0",
+            "ecosystem": "PyPI",
+            "dependency_type": "direct",
+            "cve_ids": [
+              "CVE-2024-35195"
+            ],
+            "ghsa_ids": [
+              "GHSA-9wx4-h78v-vm56"
+            ],
+            "references": [
+              "https://access.redhat.com/errata/RHSA-2025:7049",
+              "https://access.redhat.com/security/cve/CVE-2024-35195",
+              "https://bugzilla.redhat.com/2282114",
+              "https://bugzilla.redhat.com/show_bug.cgi?id=2282114",
+              "https://creativecommons.org/licenses/by/4.0/",
+              "https://github.com/psf/requests"
+            ]
+          },
+          "evidence": {
+            "osv_id": "PYSEC-2026-1873",
+            "aliases": [
+              "CVE-2024-35195",
+              "GHSA-9wx4-h78v-vm56"
+            ],
+            "manifest": "requirements.txt"
+          },
+          "remediation": "Upgrade requests from 2.19.1 to 2.32.0 or later.",
+          "is_ai_suggested": false,
+          "scanner_sources": [
+            "osv-scanner",
+            "trivy"
+          ]
+        },
+        "validation_status": "confirmed",
+        "confidence": 0.95,
+        "validation_notes": "Corroborated by 2 scanner(s) against vulnerability advisory metadata.",
+        "ai_explanation": "Requests `Session` object does not verify requests after making first request with verify=False",
+        "remediation_suggestion": "Upgrade requests from 2.19.1 to 2.32.0 or later.",
+        "references": [
+          "https://access.redhat.com/errata/RHSA-2025:7049",
+          "https://access.redhat.com/security/cve/CVE-2024-35195",
+          "https://bugzilla.redhat.com/2282114",
+          "https://bugzilla.redhat.com/show_bug.cgi?id=2282114",
+          "https://creativecommons.org/licenses/by/4.0/"
+        ],
+        "duplicate_of": [],
+        "code_path_relevant": true,
+        "needs_human_review": false
+      },
+      {
+        "finding": {
+          "finding_id": "osv-604abcc8b6c3",
+          "fingerprint": "604abcc8b6c3a5f40d71",
+          "title": "requests 2.19.1 (CVE-2026-25645)",
+          "description": "Requests is a HTTP library. Prior to version 2.33.0, the `requests.utils.extract_zipped_paths()` utility function uses a predictable filename when extracting files from zip archives into the system temporary directory. If the target file already exists, it is reused without validation. A local attacker with write access to the temp directory could pre-create a malicious file that would be loaded in place of the legitimate one. Standard usage of the Requests library is not affected by this vulnerability. Only applications that call `extract_zipped_paths()` directly are impacted. Starting in version 2.33.0, the library extracts files to a non-deterministic location. If developers are unable to upgrade, they can set `TMPDIR` in their environment to a directory with restricted write access.",
+          "category": "dependency",
+          "severity": "medium",
+          "source": "osv-scanner",
+          "rule_id": "PYSEC-2026-2275",
+          "file_path": "requirements.txt",
+          "start_line": null,
+          "end_line": null,
+          "code_snippet": "",
+          "cwe_ids": [
+            "CWE-377"
+          ],
+          "cve_ids": [
+            "CVE-2026-25645"
+          ],
+          "ghsa_ids": [
+            "GHSA-gc5v-m9x4-r6x2"
+          ],
+          "dependency": {
+            "package_name": "requests",
+            "installed_version": "2.19.1",
+            "vulnerable_version_range": ">=0, <2.33.0",
+            "fixed_version": "2.33.0",
+            "ecosystem": "PyPI",
+            "dependency_type": "direct",
+            "cve_ids": [
+              "CVE-2026-25645"
+            ],
+            "ghsa_ids": [
+              "GHSA-gc5v-m9x4-r6x2"
+            ],
+            "references": [
+              "https://access.redhat.com/security/cve/CVE-2026-25645",
+              "https://github.com/psf/requests",
+              "https://github.com/psf/requests/commit/66d21cb07bd6255b1280291c4fafb71803cdb3b7",
+              "https://github.com/psf/requests/releases/tag/v2.33.0",
+              "https://github.com/psf/requests/security/advisories/GHSA-gc5v-m9x4-r6x2",
+              "https://nvd.nist.gov/vuln/detail/CVE-2026-25645"
+            ]
+          },
+          "evidence": {
+            "osv_id": "PYSEC-2026-2275",
+            "aliases": [
+              "CVE-2026-25645",
+              "GHSA-gc5v-m9x4-r6x2"
+            ],
+            "manifest": "requirements.txt"
+          },
+          "remediation": "Upgrade requests from 2.19.1 to 2.33.0 or later.",
+          "is_ai_suggested": false,
+          "scanner_sources": [
+            "osv-scanner",
+            "trivy"
+          ]
+        },
+        "validation_status": "confirmed",
+        "confidence": 0.95,
+        "validation_notes": "Corroborated by 2 scanner(s) against vulnerability advisory metadata.",
+        "ai_explanation": "Requests is a HTTP library. Prior to version 2.33.0, the `requests.utils.extract_zipped_paths()` utility function uses a predictable filename when extracting files from zip archives into the system temporary directory. If the target file already exists, it is reused without validation. A local attacker with write access to the temp directory could pre-create a malicious file that would be loaded in place of the legitimate one. Standard usage of the Requests library is not affected by this vulnerability. Only applications that call `extract_zipped_paths()` directly are impacted. Starting in version 2.33.0, the library extracts files to a non-deterministic location. If developers are unable to upgrade, they can set `TMPDIR` in their environment to a directory with restricted write access.",
+        "remediation_suggestion": "Upgrade requests from 2.19.1 to 2.33.0 or later.",
+        "references": [
+          "https://access.redhat.com/security/cve/CVE-2026-25645",
+          "https://github.com/psf/requests",
+          "https://github.com/psf/requests/commit/66d21cb07bd6255b1280291c4fafb71803cdb3b7",
+          "https://github.com/psf/requests/releases/tag/v2.33.0",
+          "https://github.com/psf/requests/security/advisories/GHSA-gc5v-m9x4-r6x2"
+        ],
+        "duplicate_of": [],
+        "code_path_relevant": true,
+        "needs_human_review": false
+      },
+      {
+        "finding": {
+          "finding_id": "osv-2a4f31b4de61",
+          "fingerprint": "2a4f31b4de612de713df",
+          "title": "idna 2.7.0 (CVE-2024-3651)",
+          "description": "A vulnerability was identified in the kjd/idna library, specifically within the `idna.encode()` function, affecting version 3.6. The issue arises from the function's handling of crafted input strings, which can lead to quadratic complexity and consequently, a denial of service condition. This vulnerability is triggered by a crafted input that causes the `idna.encode()` function to process the input with considerable computational load, significantly increasing the processing time in a quadratic manner relative to the input size.",
+          "category": "dependency",
+          "severity": "medium",
+          "source": "osv-scanner",
+          "rule_id": "PYSEC-2024-60",
+          "file_path": "requirements.txt",
+          "start_line": null,
+          "end_line": null,
+          "code_snippet": "",
+          "cwe_ids": [
+            "CWE-1333",
+            "CWE-400"
+          ],
+          "cve_ids": [
+            "CVE-2024-3651"
+          ],
+          "ghsa_ids": [
+            "GHSA-jjg7-2v4v-x38h"
+          ],
+          "dependency": {
+            "package_name": "idna",
+            "installed_version": "2.7.0",
+            "vulnerable_version_range": ">=0, <1d365e17e10d72d0b7876316fc7b9ca0eebdd38d",
+            "fixed_version": "1d365e17e10d72d0b7876316fc7b9ca0eebdd38d",
+            "ecosystem": "PyPI",
+            "dependency_type": "transitive",
+            "cve_ids": [
+              "CVE-2024-3651"
+            ],
+            "ghsa_ids": [
+              "GHSA-jjg7-2v4v-x38h"
+            ],
+            "references": [
+              "https://github.com/advisories/GHSA-jjg7-2v4v-x38h",
+              "https://github.com/kjd/idna",
+              "https://github.com/kjd/idna/commit/1d365e17e10d72d0b7876316fc7b9ca0eebdd38d",
+              "https://github.com/kjd/idna/security/advisories/GHSA-jjg7-2v4v-x38h",
+              "https://github.com/pypa/advisory-database/tree/main/vulns/idna/PYSEC-2024-60.yaml",
+              "https://huntr.com/bounties/93d78d07-d791-4b39-a845-cbfabc44aadb"
+            ]
+          },
+          "evidence": {
+            "osv_id": "PYSEC-2024-60",
+            "aliases": [
+              "CVE-2024-3651",
+              "GHSA-jjg7-2v4v-x38h"
+            ],
+            "manifest": "requirements.txt"
+          },
+          "remediation": "Upgrade idna from 2.7.0 to 1d365e17e10d72d0b7876316fc7b9ca0eebdd38d or later.",
+          "is_ai_suggested": false,
+          "scanner_sources": [
+            "osv-scanner"
+          ]
+        },
+        "validation_status": "confirmed",
+        "confidence": 0.88,
+        "validation_notes": "Matched vulnerability advisory ID from dependency scanner.",
+        "ai_explanation": "A vulnerability was identified in the kjd/idna library, specifically within the `idna.encode()` function, affecting version 3.6. The issue arises from the function's handling of crafted input strings, which can lead to quadratic complexity and consequently, a denial of service condition. This vulnerability is triggered by a crafted input that causes the `idna.encode()` function to process the input with considerable computational load, significantly increasing the processing time in a quadratic manner relative to the input size.",
+        "remediation_suggestion": "Upgrade idna from 2.7.0 to 1d365e17e10d72d0b7876316fc7b9ca0eebdd38d or later.",
+        "references": [
+          "https://github.com/advisories/GHSA-jjg7-2v4v-x38h",
+          "https://github.com/kjd/idna",
+          "https://github.com/kjd/idna/commit/1d365e17e10d72d0b7876316fc7b9ca0eebdd38d",
+          "https://github.com/kjd/idna/security/advisories/GHSA-jjg7-2v4v-x38h",
+          "https://github.com/pypa/advisory-database/tree/main/vulns/idna/PYSEC-2024-60.yaml"
+        ],
+        "duplicate_of": [],
+        "code_path_relevant": true,
+        "needs_human_review": false
+      },
+      {
+        "finding": {
+          "finding_id": "osv-e4b0f50713f1",
+          "fingerprint": "e4b0f50713f1b2ec5531",
+          "title": "idna 2.7.0 (CVE-2026-45409)",
+          "description": "Internationalized Domain Names in Applications (IDNA) for Python provides support for Internationalized Domain Names in Applications (IDNA) and Unicode IDNA Compatibility Processing. In versions prior to 3.15, payloads such as `\"\\u0660\" * N` or `\"\\u30fb\" * N + \"\\u6f22\"` utilize the `valid_contexto` function prior to length rejection, and for high values of `N` will take a long time to process. This is the same issue as CVE-2024-3651, however the original remediation in 2024 was not a complete fix. A specially crafted argument to the `idna.encode()` function could consume significant resources. This may lead to a denial-of-service. Starting in version 3.14, the function rejects long inputs as soon as practicable prior to any further processing to minimize resource consumption. In version 3.",
+          "category": "dependency",
+          "severity": "medium",
+          "source": "osv-scanner",
+          "rule_id": "PYSEC-2026-215",
+          "file_path": "requirements.txt",
+          "start_line": null,
+          "end_line": null,
+          "code_snippet": "",
+          "cwe_ids": [
+            "CWE-1333"
+          ],
+          "cve_ids": [
+            "CVE-2026-45409"
+          ],
+          "ghsa_ids": [
+            "GHSA-65pc-fj4g-8rjx"
+          ],
+          "dependency": {
+            "package_name": "idna",
+            "installed_version": "2.7.0",
+            "vulnerable_version_range": ">=0, <3.15",
+            "fixed_version": "3.15",
+            "ecosystem": "PyPI",
+            "dependency_type": "transitive",
+            "cve_ids": [
+              "CVE-2026-45409"
+            ],
+            "ghsa_ids": [
+              "GHSA-65pc-fj4g-8rjx"
+            ],
+            "references": [
+              "https://github.com/kjd/idna",
+              "https://github.com/kjd/idna/security/advisories/GHSA-65pc-fj4g-8rjx",
+              "https://github.com/pypa/advisory-database/tree/main/vulns/idna/PYSEC-2026-215.yaml",
+              "https://nvd.nist.gov/vuln/detail/CVE-2026-45409"
+            ]
+          },
+          "evidence": {
+            "osv_id": "PYSEC-2026-215",
+            "aliases": [
+              "CVE-2026-45409",
+              "GHSA-65pc-fj4g-8rjx"
+            ],
+            "manifest": "requirements.txt"
+          },
+          "remediation": "Upgrade idna from 2.7.0 to 3.15 or later.",
+          "is_ai_suggested": false,
+          "scanner_sources": [
+            "osv-scanner"
+          ]
+        },
+        "validation_status": "confirmed",
+        "confidence": 0.88,
+        "validation_notes": "Matched vulnerability advisory ID from dependency scanner.",
+        "ai_explanation": "Internationalized Domain Names in Applications (IDNA) for Python provides support for Internationalized Domain Names in Applications (IDNA) and Unicode IDNA Compatibility Processing. In versions prior to 3.15, payloads such as `\"\\u0660\" * N` or `\"\\u30fb\" * N + \"\\u6f22\"` utilize the `valid_contexto` function prior to length rejection, and for high values of `N` will take a long time to process. This is the same issue as CVE-2024-3651, however the original remediation in 2024 was not a complete fix. A specially crafted argument to the `idna.encode()` function could consume significant resources. This may lead to a denial-of-service. Starting in version 3.14, the function rejects long inputs as soon as practicable prior to any further processing to minimize resource consumption. In version 3.",
+        "remediation_suggestion": "Upgrade idna from 2.7.0 to 3.15 or later.",
+        "references": [
+          "https://github.com/kjd/idna",
+          "https://github.com/kjd/idna/security/advisories/GHSA-65pc-fj4g-8rjx",
+          "https://github.com/pypa/advisory-database/tree/main/vulns/idna/PYSEC-2026-215.yaml",
+          "https://nvd.nist.gov/vuln/detail/CVE-2026-45409"
+        ],
+        "duplicate_of": [],
+        "code_path_relevant": true,
+        "needs_human_review": false
+      },
+      {
+        "finding": {
+          "finding_id": "osv-2bdf071d5494",
+          "fingerprint": "2bdf071d5494b027f49d",
+          "title": "urllib3 1.23.0 (CVE-2019-11236)",
+          "description": "In the urllib3 library through 1.24.1 for Python, CRLF injection is possible if the attacker controls the request parameter.",
+          "category": "dependency",
+          "severity": "medium",
+          "source": "osv-scanner",
+          "rule_id": "PYSEC-2019-132",
+          "file_path": "requirements.txt",
+          "start_line": null,
+          "end_line": null,
+          "code_snippet": "",
+          "cwe_ids": [
+            "CWE-93"
+          ],
+          "cve_ids": [
+            "CVE-2019-11236"
+          ],
+          "ghsa_ids": [
+            "GHSA-r64q-w8jr-g9qp"
+          ],
+          "dependency": {
+            "package_name": "urllib3",
+            "installed_version": "1.23.0",
+            "vulnerable_version_range": ">=0, <1.24.3",
+            "fixed_version": "1.24.3",
+            "ecosystem": "PyPI",
+            "dependency_type": "transitive",
+            "cve_ids": [
+              "CVE-2019-11236"
+            ],
+            "ghsa_ids": [
+              "GHSA-r64q-w8jr-g9qp"
+            ],
+            "references": [
+              "https://github.com/urllib3/urllib3/issues/1553",
+              "https://lists.debian.org/debian-lts-announce/2019/06/msg00016.html",
+              "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/R62XGEYPUTXMRHGX5I37EBCGQ5COHGKR/",
+              "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/TBI45HO533KYHNB5YRO43TBYKA3E3VRL/",
+              "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/XOSA2NT4DUQDBEIWE6O7KKD24XND7TE2",
+              "https://nvd.nist.gov/vuln/detail/CVE-2019-11236"
+            ]
+          },
+          "evidence": {
+            "osv_id": "PYSEC-2019-132",
+            "aliases": [
+              "CVE-2019-11236",
+              "GHSA-r64q-w8jr-g9qp"
+            ],
+            "manifest": "requirements.txt"
+          },
+          "remediation": "Upgrade urllib3 from 1.23.0 to 1.24.3 or later.",
+          "is_ai_suggested": false,
+          "scanner_sources": [
+            "osv-scanner"
+          ]
+        },
+        "validation_status": "confirmed",
+        "confidence": 0.88,
+        "validation_notes": "Matched vulnerability advisory ID from dependency scanner.",
+        "ai_explanation": "In the urllib3 library through 1.24.1 for Python, CRLF injection is possible if the attacker controls the request parameter.",
+        "remediation_suggestion": "Upgrade urllib3 from 1.23.0 to 1.24.3 or later.",
+        "references": [
+          "https://github.com/urllib3/urllib3/issues/1553",
+          "https://lists.debian.org/debian-lts-announce/2019/06/msg00016.html",
+          "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/R62XGEYPUTXMRHGX5I37EBCGQ5COHGKR/",
+          "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/TBI45HO533KYHNB5YRO43TBYKA3E3VRL/",
+          "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/XOSA2NT4DUQDBEIWE6O7KKD24XND7TE2"
+        ],
+        "duplicate_of": [],
+        "code_path_relevant": true,
+        "needs_human_review": false
+      },
+      {
+        "finding": {
+          "finding_id": "osv-7074dd060bf8",
+          "fingerprint": "7074dd060bf817fd1dda",
+          "title": "urllib3 1.23.0 (CVE-2020-26137)",
+          "description": "urllib3 before 1.25.9 allows CRLF injection if the attacker controls the HTTP request method, as demonstrated by inserting CR and LF control characters in the first argument of putrequest(). NOTE: this is similar to CVE-2020-26116.",
+          "category": "dependency",
+          "severity": "medium",
+          "source": "osv-scanner",
+          "rule_id": "PYSEC-2020-148",
+          "file_path": "requirements.txt",
+          "start_line": null,
+          "end_line": null,
+          "code_snippet": "",
+          "cwe_ids": [
+            "CWE-74"
+          ],
+          "cve_ids": [
+            "CVE-2020-26137"
+          ],
+          "ghsa_ids": [
+            "GHSA-wqvq-5m8c-6g24"
+          ],
+          "dependency": {
+            "package_name": "urllib3",
+            "installed_version": "1.23.0",
+            "vulnerable_version_range": ">=0, <1dd69c5c5982fae7c87a620d487c2ebf7a6b436b",
+            "fixed_version": "1dd69c5c5982fae7c87a620d487c2ebf7a6b436b",
+            "ecosystem": "PyPI",
+            "dependency_type": "transitive",
+            "cve_ids": [
+              "CVE-2020-26137"
+            ],
+            "ghsa_ids": [
+              "GHSA-wqvq-5m8c-6g24"
+            ],
+            "references": [
+              "https://bugs.python.org/issue39603",
+              "https://github.com/advisories/GHSA-wqvq-5m8c-6g24",
+              "https://github.com/pypa/advisory-database/tree/main/vulns/urllib3/PYSEC-2020-148.yaml",
+              "https://github.com/urllib3/urllib3/commit/1dd69c5c5982fae7c87a620d487c2ebf7a6b436b",
+              "https://github.com/urllib3/urllib3/pull/1800",
+              "https://nvd.nist.gov/vuln/detail/CVE-2020-26137"
+            ]
+          },
+          "evidence": {
+            "osv_id": "PYSEC-2020-148",
+            "aliases": [
+              "CVE-2020-26137",
+              "GHSA-wqvq-5m8c-6g24"
+            ],
+            "manifest": "requirements.txt"
+          },
+          "remediation": "Upgrade urllib3 from 1.23.0 to 1dd69c5c5982fae7c87a620d487c2ebf7a6b436b or later.",
+          "is_ai_suggested": false,
+          "scanner_sources": [
+            "osv-scanner"
+          ]
+        },
+        "validation_status": "confirmed",
+        "confidence": 0.88,
+        "validation_notes": "Matched vulnerability advisory ID from dependency scanner.",
+        "ai_explanation": "urllib3 before 1.25.9 allows CRLF injection if the attacker controls the HTTP request method, as demonstrated by inserting CR and LF control characters in the first argument of putrequest(). NOTE: this is similar to CVE-2020-26116.",
+        "remediation_suggestion": "Upgrade urllib3 from 1.23.0 to 1dd69c5c5982fae7c87a620d487c2ebf7a6b436b or later.",
+        "references": [
+          "https://bugs.python.org/issue39603",
+          "https://github.com/advisories/GHSA-wqvq-5m8c-6g24",
+          "https://github.com/pypa/advisory-database/tree/main/vulns/urllib3/PYSEC-2020-148.yaml",
+          "https://github.com/urllib3/urllib3/commit/1dd69c5c5982fae7c87a620d487c2ebf7a6b436b",
+          "https://github.com/urllib3/urllib3/pull/1800"
+        ],
+        "duplicate_of": [],
+        "code_path_relevant": true,
+        "needs_human_review": false
+      },
+      {
+        "finding": {
+          "finding_id": "osv-4e648eb4f075",
+          "fingerprint": "4e648eb4f075a8c8214d",
+          "title": "urllib3 1.23.0 (CVE-2018-25091)",
+          "description": "urllib3 before 1.24.2 does not remove the authorization HTTP header when following a cross-origin redirect (i.e., a redirect that differs in host, port, or scheme). This can allow for credentials in the authorization header to be exposed to unintended hosts or transmitted in cleartext. NOTE: this issue exists because of an incomplete fix for CVE-2018-20060 (which was case-sensitive).",
+          "category": "dependency",
+          "severity": "medium",
+          "source": "osv-scanner",
+          "rule_id": "PYSEC-2023-207",
+          "file_path": "requirements.txt",
+          "start_line": null,
+          "end_line": null,
+          "code_snippet": "",
+          "cwe_ids": [
+            "CWE-200",
+            "CWE-601"
+          ],
+          "cve_ids": [
+            "CVE-2018-25091"
+          ],
+          "ghsa_ids": [
+            "GHSA-gwvm-45gx-3cf8"
+          ],
+          "dependency": {
+            "package_name": "urllib3",
+            "installed_version": "1.23.0",
+            "vulnerable_version_range": ">=0, <adb358f8e06865406d1f05e581a16cbea2136fbc",
+            "fixed_version": "adb358f8e06865406d1f05e581a16cbea2136fbc",
+            "ecosystem": "PyPI",
+            "dependency_type": "transitive",
+            "cve_ids": [
+              "CVE-2018-25091"
+            ],
+            "ghsa_ids": [
+              "GHSA-gwvm-45gx-3cf8"
+            ],
+            "references": [
+              "https://github.com/pypa/advisory-database/tree/main/vulns/urllib3/PYSEC-2023-207.yaml",
+              "https://github.com/urllib3/urllib3",
+              "https://github.com/urllib3/urllib3/commit/adb358f8e06865406d1f05e581a16cbea2136fbc",
+              "https://github.com/urllib3/urllib3/compare/1.24.1...1.24.2",
+              "https://github.com/urllib3/urllib3/issues/1510",
+              "https://nvd.nist.gov/vuln/detail/CVE-2018-25091"
+            ]
+          },
+          "evidence": {
+            "osv_id": "PYSEC-2023-207",
+            "aliases": [
+              "CVE-2018-25091",
+              "GHSA-gwvm-45gx-3cf8"
+            ],
+            "manifest": "requirements.txt"
+          },
+          "remediation": "Upgrade urllib3 from 1.23.0 to adb358f8e06865406d1f05e581a16cbea2136fbc or later.",
+          "is_ai_suggested": false,
+          "scanner_sources": [
+            "osv-scanner"
+          ]
+        },
+        "validation_status": "confirmed",
+        "confidence": 0.88,
+        "validation_notes": "Matched vulnerability advisory ID from dependency scanner.",
+        "ai_explanation": "urllib3 before 1.24.2 does not remove the authorization HTTP header when following a cross-origin redirect (i.e., a redirect that differs in host, port, or scheme). This can allow for credentials in the authorization header to be exposed to unintended hosts or transmitted in cleartext. NOTE: this issue exists because of an incomplete fix for CVE-2018-20060 (which was case-sensitive).",
+        "remediation_suggestion": "Upgrade urllib3 from 1.23.0 to adb358f8e06865406d1f05e581a16cbea2136fbc or later.",
+        "references": [
+          "https://github.com/pypa/advisory-database/tree/main/vulns/urllib3/PYSEC-2023-207.yaml",
+          "https://github.com/urllib3/urllib3",
+          "https://github.com/urllib3/urllib3/commit/adb358f8e06865406d1f05e581a16cbea2136fbc",
+          "https://github.com/urllib3/urllib3/compare/1.24.1...1.24.2",
+          "https://github.com/urllib3/urllib3/issues/1510"
+        ],
+        "duplicate_of": [],
+        "code_path_relevant": true,
+        "needs_human_review": false
+      },
+      {
+        "finding": {
+          "finding_id": "osv-0b07f0315a20",
+          "fingerprint": "0b07f0315a20c4bb00a5",
+          "title": "urllib3 1.23.0 (CVE-2023-45803)",
+          "description": "urllib3 is a user-friendly HTTP client library for Python. urllib3 previously wouldn't remove the HTTP request body when an HTTP redirect response using status 301, 302, or 303 after the request had its method changed from one that could accept a request body (like `POST`) to `GET` as is required by HTTP RFCs. Although this behavior is not specified in the section for redirects, it can be inferred by piecing together information from different sections and we have observed the behavior in other major HTTP client implementations like curl and web browsers. Because the vulnerability requires a previously trusted service to become compromised in order to have an impact on confidentiality we believe the exploitability of this vulnerability is low. Additionally, many users aren't putting sensit",
+          "category": "dependency",
+          "severity": "medium",
+          "source": "osv-scanner",
+          "rule_id": "PYSEC-2023-212",
+          "file_path": "requirements.txt",
+          "start_line": null,
+          "end_line": null,
+          "code_snippet": "",
+          "cwe_ids": [
+            "CWE-200"
+          ],
+          "cve_ids": [
+            "CVE-2023-45803"
+          ],
+          "ghsa_ids": [
+            "GHSA-g4mx-q9vg-27p4"
+          ],
+          "dependency": {
+            "package_name": "urllib3",
+            "installed_version": "1.23.0",
+            "vulnerable_version_range": ">=0, <4e98d57809dacab1cbe625fddeec1a290c478ea9",
+            "fixed_version": "4e98d57809dacab1cbe625fddeec1a290c478ea9",
+            "ecosystem": "PyPI",
+            "dependency_type": "transitive",
+            "cve_ids": [
+              "CVE-2023-45803"
+            ],
+            "ghsa_ids": [
+              "GHSA-g4mx-q9vg-27p4"
+            ],
+            "references": [
+              "https://github.com/urllib3/urllib3/commit/4e50fbc5db74e32cabd5ccc1ab81fc103adfe0b3",
+              "https://github.com/urllib3/urllib3/commit/4e98d57809dacab1cbe625fddeec1a290c478ea9",
+              "https://github.com/urllib3/urllib3/commit/b594c5ceaca38e1ac215f916538fb128e3526a36",
+              "https://github.com/urllib3/urllib3/security/advisories/GHSA-g4mx-q9vg-27p4",
+              "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/PPDPLM6UUMN55ESPQWJFLLIZY4ZKCNRX/",
+              "https://nvd.nist.gov/vuln/detail/CVE-2023-45803"
+            ]
+          },
+          "evidence": {
+            "osv_id": "PYSEC-2023-212",
+            "aliases": [
+              "CVE-2023-45803",
+              "GHSA-g4mx-q9vg-27p4"
+            ],
+            "manifest": "requirements.txt"
+          },
+          "remediation": "Upgrade urllib3 from 1.23.0 to 4e98d57809dacab1cbe625fddeec1a290c478ea9 or later.",
+          "is_ai_suggested": false,
+          "scanner_sources": [
+            "osv-scanner"
+          ]
+        },
+        "validation_status": "confirmed",
+        "confidence": 0.88,
+        "validation_notes": "Matched vulnerability advisory ID from dependency scanner.",
+        "ai_explanation": "urllib3 is a user-friendly HTTP client library for Python. urllib3 previously wouldn't remove the HTTP request body when an HTTP redirect response using status 301, 302, or 303 after the request had its method changed from one that could accept a request body (like `POST`) to `GET` as is required by HTTP RFCs. Although this behavior is not specified in the section for redirects, it can be inferred by piecing together information from different sections and we have observed the behavior in other major HTTP client implementations like curl and web browsers. Because the vulnerability requires a previously trusted service to become compromised in order to have an impact on confidentiality we believe the exploitability of this vulnerability is low. Additionally, many users aren't putting sensit",
+        "remediation_suggestion": "Upgrade urllib3 from 1.23.0 to 4e98d57809dacab1cbe625fddeec1a290c478ea9 or later.",
+        "references": [
+          "https://github.com/urllib3/urllib3/commit/4e50fbc5db74e32cabd5ccc1ab81fc103adfe0b3",
+          "https://github.com/urllib3/urllib3/commit/4e98d57809dacab1cbe625fddeec1a290c478ea9",
+          "https://github.com/urllib3/urllib3/commit/b594c5ceaca38e1ac215f916538fb128e3526a36",
+          "https://github.com/urllib3/urllib3/security/advisories/GHSA-g4mx-q9vg-27p4",
+          "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/PPDPLM6UUMN55ESPQWJFLLIZY4ZKCNRX/"
+        ],
+        "duplicate_of": [],
+        "code_path_relevant": true,
+        "needs_human_review": false
+      },
+      {
+        "finding": {
+          "finding_id": "osv-a56252d46c7b",
+          "fingerprint": "a56252d46c7b96fcdb38",
+          "title": "urllib3 1.23.0 (CVE-2024-37891)",
+          "description": "urllib3's Proxy-Authorization request header isn't stripped during cross-origin redirects",
+          "category": "dependency",
+          "severity": "medium",
+          "source": "osv-scanner",
+          "rule_id": "PYSEC-2026-1995",
+          "file_path": "requirements.txt",
+          "start_line": null,
+          "end_line": null,
+          "code_snippet": "",
+          "cwe_ids": [
+            "CWE-669"
+          ],
+          "cve_ids": [
+            "CVE-2024-37891"
+          ],
+          "ghsa_ids": [
+            "GHSA-34jh-p97f-mpxf"
+          ],
+          "dependency": {
+            "package_name": "urllib3",
+            "installed_version": "1.23.0",
+            "vulnerable_version_range": ">=0, <1.26.19",
+            "fixed_version": "1.26.19",
+            "ecosystem": "PyPI",
+            "dependency_type": "transitive",
+            "cve_ids": [
+              "CVE-2024-37891"
+            ],
+            "ghsa_ids": [
+              "GHSA-34jh-p97f-mpxf"
+            ],
+            "references": [
+              "https://github.com/urllib3/urllib3",
+              "https://github.com/urllib3/urllib3/commit/40b6d1605814dd1db0a46e202d6e56f2e4c9a468",
+              "https://github.com/urllib3/urllib3/commit/accff72ecc2f6cf5a76d9570198a93ac7c90270e",
+              "https://github.com/urllib3/urllib3/security/advisories/GHSA-34jh-p97f-mpxf",
+              "https://nvd.nist.gov/vuln/detail/CVE-2024-37891"
+            ]
+          },
+          "evidence": {
+            "osv_id": "PYSEC-2026-1995",
+            "aliases": [
+              "CVE-2024-37891",
+              "GHSA-34jh-p97f-mpxf"
+            ],
+            "manifest": "requirements.txt"
+          },
+          "remediation": "Upgrade urllib3 from 1.23.0 to 1.26.19 or later.",
+          "is_ai_suggested": false,
+          "scanner_sources": [
+            "osv-scanner"
+          ]
+        },
+        "validation_status": "confirmed",
+        "confidence": 0.88,
+        "validation_notes": "Matched vulnerability advisory ID from dependency scanner.",
+        "ai_explanation": "urllib3's Proxy-Authorization request header isn't stripped during cross-origin redirects",
+        "remediation_suggestion": "Upgrade urllib3 from 1.23.0 to 1.26.19 or later.",
+        "references": [
+          "https://github.com/urllib3/urllib3",
+          "https://github.com/urllib3/urllib3/commit/40b6d1605814dd1db0a46e202d6e56f2e4c9a468",
+          "https://github.com/urllib3/urllib3/commit/accff72ecc2f6cf5a76d9570198a93ac7c90270e",
+          "https://github.com/urllib3/urllib3/security/advisories/GHSA-34jh-p97f-mpxf",
+          "https://nvd.nist.gov/vuln/detail/CVE-2024-37891"
+        ],
+        "duplicate_of": [],
+        "code_path_relevant": true,
+        "needs_human_review": false
+      },
+      {
+        "finding": {
+          "finding_id": "osv-665579ce204e",
+          "fingerprint": "665579ce204eba700737",
+          "title": "urllib3 1.23.0 (CVE-2025-50181)",
+          "description": "urllib3 redirects are not disabled when retries are disabled on PoolManager instantiation",
+          "category": "dependency",
+          "severity": "medium",
+          "source": "osv-scanner",
+          "rule_id": "PYSEC-2026-1999",
+          "file_path": "requirements.txt",
+          "start_line": null,
+          "end_line": null,
+          "code_snippet": "",
+          "cwe_ids": [
+            "CWE-601"
+          ],
+          "cve_ids": [
+            "CVE-2025-50181"
+          ],
+          "ghsa_ids": [
+            "GHSA-pq67-6m6q-mj2v"
+          ],
+          "dependency": {
+            "package_name": "urllib3",
+            "installed_version": "1.23.0",
+            "vulnerable_version_range": ">=0, <2.5.0",
+            "fixed_version": "2.5.0",
+            "ecosystem": "PyPI",
+            "dependency_type": "transitive",
+            "cve_ids": [
+              "CVE-2025-50181"
+            ],
+            "ghsa_ids": [
+              "GHSA-pq67-6m6q-mj2v"
+            ],
+            "references": [
+              "https://github.com/urllib3/urllib3",
+              "https://github.com/urllib3/urllib3/commit/f05b1329126d5be6de501f9d1e3e36738bc08857",
+              "https://github.com/urllib3/urllib3/releases/tag/2.5.0",
+              "https://github.com/urllib3/urllib3/security/advisories/GHSA-pq67-6m6q-mj2v",
+              "https://nvd.nist.gov/vuln/detail/CVE-2025-50181"
+            ]
+          },
+          "evidence": {
+            "osv_id": "PYSEC-2026-1999",
+            "aliases": [
+              "CVE-2025-50181",
+              "GHSA-pq67-6m6q-mj2v"
+            ],
+            "manifest": "requirements.txt"
+          },
+          "remediation": "Upgrade urllib3 from 1.23.0 to 2.5.0 or later.",
+          "is_ai_suggested": false,
+          "scanner_sources": [
+            "osv-scanner"
+          ]
+        },
+        "validation_status": "confirmed",
+        "confidence": 0.88,
+        "validation_notes": "Matched vulnerability advisory ID from dependency scanner.",
+        "ai_explanation": "urllib3 redirects are not disabled when retries are disabled on PoolManager instantiation",
+        "remediation_suggestion": "Upgrade urllib3 from 1.23.0 to 2.5.0 or later.",
+        "references": [
+          "https://github.com/urllib3/urllib3",
+          "https://github.com/urllib3/urllib3/commit/f05b1329126d5be6de501f9d1e3e36738bc08857",
+          "https://github.com/urllib3/urllib3/releases/tag/2.5.0",
+          "https://github.com/urllib3/urllib3/security/advisories/GHSA-pq67-6m6q-mj2v",
+          "https://nvd.nist.gov/vuln/detail/CVE-2025-50181"
+        ],
+        "duplicate_of": [],
+        "code_path_relevant": true,
+        "needs_human_review": false
+      }
+    ],
+    "errors": [],
+    "warnings": [
+      "semgrep status=unavailable: semgrep binary not found. On Windows, install semgrep in WSL 2 or run RepoShield in Docker/Linux CI."
+    ]
+  },
+  "saved_paths": {}
+}

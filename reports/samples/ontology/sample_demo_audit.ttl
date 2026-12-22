@@ -1,0 +1,687 @@
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix rs: <https://reposhield.local/ontology#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+rs:RepoShieldOntology a owl:Ontology ;
+    rdfs:label "RepoShield Security Ontology" .
+
+rs:affectsFile a owl:ObjectProperty ;
+    rdfs:domain rs:SecurityFinding ;
+    rdfs:range rs:File .
+
+rs:affectsPackage a owl:ObjectProperty ;
+    rdfs:domain rs:Vulnerability ;
+    rdfs:range rs:Package .
+
+rs:belongsTo a owl:ObjectProperty ;
+    rdfs:domain rs:Vulnerability ;
+    rdfs:range rs:CWE .
+
+rs:containsFile a owl:ObjectProperty ;
+    rdfs:domain rs:Module ;
+    rdfs:range rs:File .
+
+rs:containsModule a owl:ObjectProperty ;
+    rdfs:domain rs:Repository ;
+    rdfs:range rs:Module .
+
+rs:dependsOn a owl:ObjectProperty ;
+    rdfs:domain rs:Repository ;
+    rdfs:range rs:Package .
+
+rs:finding_gitleaks_08b7390fabd9_af163fe2 a rs:SecurityFinding ;
+    rdfs:label "Hardcoded secret (private-key)" ;
+    rs:affectsFile rs:file_demo_key_pem_bb424ad7 ;
+    rs:confidence "0.78"^^xsd:float ;
+    rs:isAiSuggested false ;
+    rs:reportsVulnerability rs:vuln_private_key_bae281b1 ;
+    rs:severity "high" ;
+    rs:validationStatus "potential" .
+
+rs:finding_osv_0b07f0315a20_182fe23d a rs:SecurityFinding ;
+    rdfs:label "urllib3 1.23.0 (CVE-2023-45803)" ;
+    rs:affectsFile rs:file_requirements_txt_4d7c51b1 ;
+    rs:confidence "0.88"^^xsd:float ;
+    rs:isAiSuggested false ;
+    rs:reportsVulnerability rs:vuln_CVE_2023_45803_b2e3aeef,
+        rs:vuln_GHSA_g4mx_q9vg_27p4_73ac72e7 ;
+    rs:severity "medium" ;
+    rs:validationStatus "confirmed" .
+
+rs:finding_osv_11abd5499f83_72d1abce a rs:SecurityFinding ;
+    rdfs:label "urllib3 1.23.0 (CVE-2026-97689)" ;
+    rs:affectsFile rs:file_requirements_txt_4d7c51b1 ;
+    rs:confidence "0.88"^^xsd:float ;
+    rs:isAiSuggested false ;
+    rs:reportsVulnerability rs:vuln_CVE_2026_97689_ba49d64e,
+        rs:vuln_GHSA_vxq7_64xx_v4gw_3e875898 ;
+    rs:severity "high" ;
+    rs:validationStatus "confirmed" .
+
+rs:finding_osv_14f94a5cf2be_b12e6361 a rs:SecurityFinding ;
+    rdfs:label "urllib3 1.23.0 (CVE-2026-44431)" ;
+    rs:affectsFile rs:file_requirements_txt_4d7c51b1 ;
+    rs:confidence "0.88"^^xsd:float ;
+    rs:isAiSuggested false ;
+    rs:reportsVulnerability rs:vuln_CVE_2026_44431_45443b20,
+        rs:vuln_GHSA_qccp_gfcp_xxvc_0d988969 ;
+    rs:severity "high" ;
+    rs:validationStatus "confirmed" .
+
+rs:finding_osv_19d15be0178b_ef0db907 a rs:SecurityFinding ;
+    rdfs:label "urllib3 1.23.0 (CVE-2025-66471)" ;
+    rs:affectsFile rs:file_requirements_txt_4d7c51b1 ;
+    rs:confidence "0.88"^^xsd:float ;
+    rs:isAiSuggested false ;
+    rs:reportsVulnerability rs:vuln_CVE_2025_66471_c1ca549f,
+        rs:vuln_GHSA_2xpw_w6gg_jr37_91cead57 ;
+    rs:severity "high" ;
+    rs:validationStatus "confirmed" .
+
+rs:finding_osv_2a4f31b4de61_d82d548c a rs:SecurityFinding ;
+    rdfs:label "idna 2.7.0 (CVE-2024-3651)" ;
+    rs:affectsFile rs:file_requirements_txt_4d7c51b1 ;
+    rs:confidence "0.88"^^xsd:float ;
+    rs:isAiSuggested false ;
+    rs:reportsVulnerability rs:vuln_CVE_2024_3651_c0f0b4e6,
+        rs:vuln_GHSA_jjg7_2v4v_x38h_79b5a9b3 ;
+    rs:severity "medium" ;
+    rs:validationStatus "confirmed" .
+
+rs:finding_osv_2bdf071d5494_aa2771f8 a rs:SecurityFinding ;
+    rdfs:label "urllib3 1.23.0 (CVE-2019-11236)" ;
+    rs:affectsFile rs:file_requirements_txt_4d7c51b1 ;
+    rs:confidence "0.88"^^xsd:float ;
+    rs:isAiSuggested false ;
+    rs:reportsVulnerability rs:vuln_CVE_2019_11236_163c5343,
+        rs:vuln_GHSA_r64q_w8jr_g9qp_27c98c09 ;
+    rs:severity "medium" ;
+    rs:validationStatus "confirmed" .
+
+rs:finding_osv_375603724cf8_8e5f3a3e a rs:SecurityFinding ;
+    rdfs:label "pyyaml 5.3.1 (CVE-2020-14343)" ;
+    rs:affectsFile rs:file_requirements_txt_4d7c51b1 ;
+    rs:confidence "0.95"^^xsd:float ;
+    rs:isAiSuggested false ;
+    rs:reportsVulnerability rs:vuln_CVE_2020_14343_8670c516,
+        rs:vuln_GHSA_8q59_q68h_6hv4_728d3880 ;
+    rs:severity "critical" ;
+    rs:validationStatus "confirmed" .
+
+rs:finding_osv_4e63ca344a24_53017169 a rs:SecurityFinding ;
+    rdfs:label "requests 2.19.1 (CVE-2018-18074)" ;
+    rs:affectsFile rs:file_requirements_txt_4d7c51b1 ;
+    rs:confidence "0.95"^^xsd:float ;
+    rs:isAiSuggested false ;
+    rs:reportsVulnerability rs:vuln_CVE_2018_18074_c397ef72,
+        rs:vuln_GHSA_x84v_xcm2_53pg_82ca7c62 ;
+    rs:severity "high" ;
+    rs:validationStatus "confirmed" .
+
+rs:finding_osv_4e648eb4f075_d9b8fa7a a rs:SecurityFinding ;
+    rdfs:label "urllib3 1.23.0 (CVE-2018-25091)" ;
+    rs:affectsFile rs:file_requirements_txt_4d7c51b1 ;
+    rs:confidence "0.88"^^xsd:float ;
+    rs:isAiSuggested false ;
+    rs:reportsVulnerability rs:vuln_CVE_2018_25091_56434283,
+        rs:vuln_GHSA_gwvm_45gx_3cf8_8c1b5d02 ;
+    rs:severity "medium" ;
+    rs:validationStatus "confirmed" .
+
+rs:finding_osv_565f6ff83dca_fa82b09c a rs:SecurityFinding ;
+    rdfs:label "requests 2.19.1 (CVE-2023-32681)" ;
+    rs:affectsFile rs:file_requirements_txt_4d7c51b1 ;
+    rs:confidence "0.95"^^xsd:float ;
+    rs:isAiSuggested false ;
+    rs:reportsVulnerability rs:vuln_CVE_2023_32681_acbd1583,
+        rs:vuln_GHSA_j8r2_6x86_q33q_b09fcc95 ;
+    rs:severity "medium" ;
+    rs:validationStatus "confirmed" .
+
+rs:finding_osv_59b0ee0b8d2e_ebc419af a rs:SecurityFinding ;
+    rdfs:label "requests 2.19.1 (CVE-2024-35195)" ;
+    rs:affectsFile rs:file_requirements_txt_4d7c51b1 ;
+    rs:confidence "0.95"^^xsd:float ;
+    rs:isAiSuggested false ;
+    rs:reportsVulnerability rs:vuln_CVE_2024_35195_849905d3,
+        rs:vuln_GHSA_9wx4_h78v_vm56_6a334c57 ;
+    rs:severity "medium" ;
+    rs:validationStatus "confirmed" .
+
+rs:finding_osv_604abcc8b6c3_ffa5cf9b a rs:SecurityFinding ;
+    rdfs:label "requests 2.19.1 (CVE-2026-25645)" ;
+    rs:affectsFile rs:file_requirements_txt_4d7c51b1 ;
+    rs:confidence "0.95"^^xsd:float ;
+    rs:isAiSuggested false ;
+    rs:reportsVulnerability rs:vuln_CVE_2026_25645_74d4cc6f,
+        rs:vuln_GHSA_gc5v_m9x4_r6x2_b9828ad8 ;
+    rs:severity "medium" ;
+    rs:validationStatus "confirmed" .
+
+rs:finding_osv_665579ce204e_725f3eb4 a rs:SecurityFinding ;
+    rdfs:label "urllib3 1.23.0 (CVE-2025-50181)" ;
+    rs:affectsFile rs:file_requirements_txt_4d7c51b1 ;
+    rs:confidence "0.88"^^xsd:float ;
+    rs:isAiSuggested false ;
+    rs:reportsVulnerability rs:vuln_CVE_2025_50181_25d611bf,
+        rs:vuln_GHSA_pq67_6m6q_mj2v_3522d1d4 ;
+    rs:severity "medium" ;
+    rs:validationStatus "confirmed" .
+
+rs:finding_osv_7074dd060bf8_1251919e a rs:SecurityFinding ;
+    rdfs:label "urllib3 1.23.0 (CVE-2020-26137)" ;
+    rs:affectsFile rs:file_requirements_txt_4d7c51b1 ;
+    rs:confidence "0.88"^^xsd:float ;
+    rs:isAiSuggested false ;
+    rs:reportsVulnerability rs:vuln_CVE_2020_26137_c0cb4296,
+        rs:vuln_GHSA_wqvq_5m8c_6g24_d259a31a ;
+    rs:severity "medium" ;
+    rs:validationStatus "confirmed" .
+
+rs:finding_osv_9590961cb4b3_7a7740a2 a rs:SecurityFinding ;
+    rdfs:label "requests 2.19.1 (CVE-2024-47081)" ;
+    rs:affectsFile rs:file_requirements_txt_4d7c51b1 ;
+    rs:confidence "0.95"^^xsd:float ;
+    rs:isAiSuggested false ;
+    rs:reportsVulnerability rs:vuln_CVE_2024_47081_6fd02865,
+        rs:vuln_GHSA_9hjg_9r4m_mvj7_32d7b63e ;
+    rs:severity "medium" ;
+    rs:validationStatus "confirmed" .
+
+rs:finding_osv_a56252d46c7b_573576c3 a rs:SecurityFinding ;
+    rdfs:label "urllib3 1.23.0 (CVE-2024-37891)" ;
+    rs:affectsFile rs:file_requirements_txt_4d7c51b1 ;
+    rs:confidence "0.88"^^xsd:float ;
+    rs:isAiSuggested false ;
+    rs:reportsVulnerability rs:vuln_CVE_2024_37891_29eb7008,
+        rs:vuln_GHSA_34jh_p97f_mpxf_f8e001d9 ;
+    rs:severity "medium" ;
+    rs:validationStatus "confirmed" .
+
+rs:finding_osv_afce78869716_0507c92a a rs:SecurityFinding ;
+    rdfs:label "urllib3 1.23.0 (CVE-2026-21441)" ;
+    rs:affectsFile rs:file_requirements_txt_4d7c51b1 ;
+    rs:confidence "0.88"^^xsd:float ;
+    rs:isAiSuggested false ;
+    rs:reportsVulnerability rs:vuln_CVE_2026_21441_48c04c3c,
+        rs:vuln_GHSA_38jv_5279_wg99_c9df8f7b ;
+    rs:severity "high" ;
+    rs:validationStatus "confirmed" .
+
+rs:finding_osv_b8c2092f2ac7_a50390d3 a rs:SecurityFinding ;
+    rdfs:label "urllib3 1.23.0 (CVE-2023-43804)" ;
+    rs:affectsFile rs:file_requirements_txt_4d7c51b1 ;
+    rs:confidence "0.88"^^xsd:float ;
+    rs:isAiSuggested false ;
+    rs:reportsVulnerability rs:vuln_CVE_2023_43804_7f168a8d,
+        rs:vuln_GHSA_v845_jxx5_vc9f_9975ced1 ;
+    rs:severity "high" ;
+    rs:validationStatus "confirmed" .
+
+rs:finding_osv_d8a877da8451_8367815b a rs:SecurityFinding ;
+    rdfs:label "urllib3 1.23.0 (CVE-2019-11324)" ;
+    rs:affectsFile rs:file_requirements_txt_4d7c51b1 ;
+    rs:confidence "0.88"^^xsd:float ;
+    rs:isAiSuggested false ;
+    rs:reportsVulnerability rs:vuln_CVE_2019_11324_594e755c,
+        rs:vuln_GHSA_mh33_7rrq_662w_80a0c362 ;
+    rs:severity "high" ;
+    rs:validationStatus "confirmed" .
+
+rs:finding_osv_e4b0f50713f1_d1bf8ac2 a rs:SecurityFinding ;
+    rdfs:label "idna 2.7.0 (CVE-2026-45409)" ;
+    rs:affectsFile rs:file_requirements_txt_4d7c51b1 ;
+    rs:confidence "0.88"^^xsd:float ;
+    rs:isAiSuggested false ;
+    rs:reportsVulnerability rs:vuln_CVE_2026_45409_b5f163a7,
+        rs:vuln_GHSA_65pc_fj4g_8rjx_9fe9e88a ;
+    rs:severity "medium" ;
+    rs:validationStatus "confirmed" .
+
+rs:finding_trivy_9a32d0d51e7b_94ac1d33 a rs:SecurityFinding ;
+    rdfs:label "Hardcoded secret (private-key)" ;
+    rs:affectsFile rs:file_demo_key_pem_bb424ad7 ;
+    rs:confidence "0.78"^^xsd:float ;
+    rs:isAiSuggested false ;
+    rs:reportsVulnerability rs:vuln_private_key_bae281b1 ;
+    rs:severity "high" ;
+    rs:validationStatus "potential" .
+
+rs:hasDependencyRelationship a owl:ObjectProperty ;
+    rdfs:domain rs:Repository ;
+    rdfs:range rs:DependencyRelationship .
+
+rs:hasVulnerability a owl:ObjectProperty ;
+    rdfs:domain rs:Package ;
+    rdfs:range rs:Vulnerability .
+
+rs:repo_https___github_com_example_demo_vuln_app_0732b881 a rs:Repository ;
+    rdfs:label "demo_vuln_app" ;
+    rs:containsModule rs:mod_demo_vuln_app__root_0efe675b,
+        rs:mod_root_44c4ce05 ;
+    rs:dependsOn rs:pkg_PyPI_idna_2_7_0_00048aca,
+        rs:pkg_PyPI_pyyaml_5_3_1_f32572c5,
+        rs:pkg_PyPI_requests_2_19_1_d85c4263,
+        rs:pkg_PyPI_urllib3_1_23_0_46b4d8e8,
+        rs:pkg_unknown__requirements_txt_unknown_a4ca303b ;
+    rs:hasDependencyRelationship rs:deprel_PyPI_idna_2_7_0_00048aca,
+        rs:deprel_PyPI_pyyaml_5_3_1_f32572c5,
+        rs:deprel_PyPI_requests_2_19_1_d85c4263,
+        rs:deprel_PyPI_urllib3_1_23_0_46b4d8e8,
+        rs:deprel_unknown__requirements_txt_unknown_a4ca303b ;
+    rs:repositoryUrl "https://github.com/example/demo-vuln-app"^^xsd:anyURI ;
+    rs:totalFiles 3 .
+
+rs:reportsVulnerability a owl:ObjectProperty ;
+    rdfs:domain rs:SecurityFinding ;
+    rdfs:range rs:Vulnerability .
+
+rs:targetsPackage a owl:ObjectProperty ;
+    rdfs:domain rs:DependencyRelationship ;
+    rdfs:range rs:Package .
+
+rs:CWE_798 a rs:CWE ;
+    rdfs:label "CWE-798" .
+
+rs:deprel_PyPI_idna_2_7_0_00048aca a rs:DependencyRelationship ;
+    rs:dependencyType "transitive" ;
+    rs:targetsPackage rs:pkg_PyPI_idna_2_7_0_00048aca .
+
+rs:deprel_PyPI_pyyaml_5_3_1_f32572c5 a rs:DependencyRelationship ;
+    rs:dependencyType "direct" ;
+    rs:targetsPackage rs:pkg_PyPI_pyyaml_5_3_1_f32572c5 .
+
+rs:deprel_PyPI_requests_2_19_1_d85c4263 a rs:DependencyRelationship ;
+    rs:dependencyType "direct" ;
+    rs:targetsPackage rs:pkg_PyPI_requests_2_19_1_d85c4263 .
+
+rs:deprel_PyPI_urllib3_1_23_0_46b4d8e8 a rs:DependencyRelationship ;
+    rs:dependencyType "transitive" ;
+    rs:targetsPackage rs:pkg_PyPI_urllib3_1_23_0_46b4d8e8 .
+
+rs:deprel_unknown__requirements_txt_unknown_a4ca303b a rs:DependencyRelationship ;
+    rs:dependencyType "transitive" ;
+    rs:targetsPackage rs:pkg_unknown__requirements_txt_unknown_a4ca303b .
+
+rs:file_app_py_568470d0 a rs:File ;
+    rdfs:label "app.py" .
+
+rs:mod_demo_vuln_app__root_0efe675b a rs:Module ;
+    rdfs:label "(root)" .
+
+rs:mod_root_44c4ce05 a rs:Module ;
+    rdfs:label "(root)" ;
+    rs:containsFile rs:file_app_py_568470d0,
+        rs:file_demo_key_pem_bb424ad7,
+        rs:file_requirements_txt_4d7c51b1 .
+
+rs:CWE_20 a rs:CWE ;
+    rdfs:label "CWE-20" .
+
+rs:CWE_295 a rs:CWE ;
+    rdfs:label "CWE-295" .
+
+rs:CWE_377 a rs:CWE ;
+    rdfs:label "CWE-377" .
+
+rs:CWE_400 a rs:CWE ;
+    rdfs:label "CWE-400" .
+
+rs:CWE_669 a rs:CWE ;
+    rdfs:label "CWE-669" .
+
+rs:CWE_670 a rs:CWE ;
+    rdfs:label "CWE-670" .
+
+rs:CWE_74 a rs:CWE ;
+    rdfs:label "CWE-74" .
+
+rs:CWE_770 a rs:CWE ;
+    rdfs:label "CWE-770" .
+
+rs:CWE_93 a rs:CWE ;
+    rdfs:label "CWE-93" .
+
+rs:pkg_unknown__requirements_txt_unknown_a4ca303b a rs:Package ;
+    rdfs:label "/requirements.txt@unknown" ;
+    rs:ecosystem "unknown" ;
+    rs:version "unknown" .
+
+rs:vuln_CVE_2018_18074_c397ef72 a rs:CVE,
+        rs:Vulnerability ;
+    rdfs:label "CVE-2018-18074" ;
+    rs:affectsPackage rs:pkg_PyPI_requests_2_19_1_d85c4263 ;
+    rs:belongsTo rs:CWE_522 .
+
+rs:vuln_CVE_2018_25091_56434283 a rs:CVE,
+        rs:Vulnerability ;
+    rdfs:label "CVE-2018-25091" ;
+    rs:affectsPackage rs:pkg_PyPI_urllib3_1_23_0_46b4d8e8 ;
+    rs:belongsTo rs:CWE_200,
+        rs:CWE_601 .
+
+rs:vuln_CVE_2019_11236_163c5343 a rs:CVE,
+        rs:Vulnerability ;
+    rdfs:label "CVE-2019-11236" ;
+    rs:affectsPackage rs:pkg_PyPI_urllib3_1_23_0_46b4d8e8 ;
+    rs:belongsTo rs:CWE_93 .
+
+rs:vuln_CVE_2019_11324_594e755c a rs:CVE,
+        rs:Vulnerability ;
+    rdfs:label "CVE-2019-11324" ;
+    rs:affectsPackage rs:pkg_PyPI_urllib3_1_23_0_46b4d8e8 ;
+    rs:belongsTo rs:CWE_295 .
+
+rs:vuln_CVE_2020_14343_8670c516 a rs:CVE,
+        rs:Vulnerability ;
+    rdfs:label "CVE-2020-14343" ;
+    rs:affectsPackage rs:pkg_PyPI_pyyaml_5_3_1_f32572c5 ;
+    rs:belongsTo rs:CWE_20 .
+
+rs:vuln_CVE_2020_26137_c0cb4296 a rs:CVE,
+        rs:Vulnerability ;
+    rdfs:label "CVE-2020-26137" ;
+    rs:affectsPackage rs:pkg_PyPI_urllib3_1_23_0_46b4d8e8 ;
+    rs:belongsTo rs:CWE_74 .
+
+rs:vuln_CVE_2023_32681_acbd1583 a rs:CVE,
+        rs:Vulnerability ;
+    rdfs:label "CVE-2023-32681" ;
+    rs:affectsPackage rs:pkg_PyPI_requests_2_19_1_d85c4263 ;
+    rs:belongsTo rs:CWE_200 .
+
+rs:vuln_CVE_2023_43804_7f168a8d a rs:CVE,
+        rs:Vulnerability ;
+    rdfs:label "CVE-2023-43804" ;
+    rs:affectsPackage rs:pkg_PyPI_urllib3_1_23_0_46b4d8e8 ;
+    rs:belongsTo rs:CWE_200 .
+
+rs:vuln_CVE_2023_45803_b2e3aeef a rs:CVE,
+        rs:Vulnerability ;
+    rdfs:label "CVE-2023-45803" ;
+    rs:affectsPackage rs:pkg_PyPI_urllib3_1_23_0_46b4d8e8 ;
+    rs:belongsTo rs:CWE_200 .
+
+rs:vuln_CVE_2024_35195_849905d3 a rs:CVE,
+        rs:Vulnerability ;
+    rdfs:label "CVE-2024-35195" ;
+    rs:affectsPackage rs:pkg_PyPI_requests_2_19_1_d85c4263 ;
+    rs:belongsTo rs:CWE_670 .
+
+rs:vuln_CVE_2024_3651_c0f0b4e6 a rs:CVE,
+        rs:Vulnerability ;
+    rdfs:label "CVE-2024-3651" ;
+    rs:affectsPackage rs:pkg_PyPI_idna_2_7_0_00048aca ;
+    rs:belongsTo rs:CWE_1333,
+        rs:CWE_400 .
+
+rs:vuln_CVE_2024_37891_29eb7008 a rs:CVE,
+        rs:Vulnerability ;
+    rdfs:label "CVE-2024-37891" ;
+    rs:affectsPackage rs:pkg_PyPI_urllib3_1_23_0_46b4d8e8 ;
+    rs:belongsTo rs:CWE_669 .
+
+rs:vuln_CVE_2024_47081_6fd02865 a rs:CVE,
+        rs:Vulnerability ;
+    rdfs:label "CVE-2024-47081" ;
+    rs:affectsPackage rs:pkg_PyPI_requests_2_19_1_d85c4263 ;
+    rs:belongsTo rs:CWE_522 .
+
+rs:vuln_CVE_2025_50181_25d611bf a rs:CVE,
+        rs:Vulnerability ;
+    rdfs:label "CVE-2025-50181" ;
+    rs:affectsPackage rs:pkg_PyPI_urllib3_1_23_0_46b4d8e8 ;
+    rs:belongsTo rs:CWE_601 .
+
+rs:vuln_CVE_2025_66471_c1ca549f a rs:CVE,
+        rs:Vulnerability ;
+    rdfs:label "CVE-2025-66471" ;
+    rs:affectsPackage rs:pkg_PyPI_urllib3_1_23_0_46b4d8e8 ;
+    rs:belongsTo rs:CWE_409 .
+
+rs:vuln_CVE_2026_21441_48c04c3c a rs:CVE,
+        rs:Vulnerability ;
+    rdfs:label "CVE-2026-21441" ;
+    rs:affectsPackage rs:pkg_PyPI_urllib3_1_23_0_46b4d8e8 ;
+    rs:belongsTo rs:CWE_409 .
+
+rs:vuln_CVE_2026_25645_74d4cc6f a rs:CVE,
+        rs:Vulnerability ;
+    rdfs:label "CVE-2026-25645" ;
+    rs:affectsPackage rs:pkg_PyPI_requests_2_19_1_d85c4263 ;
+    rs:belongsTo rs:CWE_377 .
+
+rs:vuln_CVE_2026_44431_45443b20 a rs:CVE,
+        rs:Vulnerability ;
+    rdfs:label "CVE-2026-44431" ;
+    rs:affectsPackage rs:pkg_PyPI_urllib3_1_23_0_46b4d8e8 ;
+    rs:belongsTo rs:CWE_200 .
+
+rs:vuln_CVE_2026_45409_b5f163a7 a rs:CVE,
+        rs:Vulnerability ;
+    rdfs:label "CVE-2026-45409" ;
+    rs:affectsPackage rs:pkg_PyPI_idna_2_7_0_00048aca ;
+    rs:belongsTo rs:CWE_1333 .
+
+rs:vuln_CVE_2026_97689_ba49d64e a rs:CVE,
+        rs:Vulnerability ;
+    rdfs:label "CVE-2026-97689" ;
+    rs:affectsPackage rs:pkg_PyPI_urllib3_1_23_0_46b4d8e8 ;
+    rs:belongsTo rs:CWE_770 .
+
+rs:vuln_GHSA_2xpw_w6gg_jr37_91cead57 a rs:Vulnerability ;
+    rdfs:label "GHSA-2xpw-w6gg-jr37" ;
+    rs:affectsPackage rs:pkg_PyPI_urllib3_1_23_0_46b4d8e8 ;
+    rs:belongsTo rs:CWE_409 .
+
+rs:vuln_GHSA_34jh_p97f_mpxf_f8e001d9 a rs:Vulnerability ;
+    rdfs:label "GHSA-34jh-p97f-mpxf" ;
+    rs:affectsPackage rs:pkg_PyPI_urllib3_1_23_0_46b4d8e8 ;
+    rs:belongsTo rs:CWE_669 .
+
+rs:vuln_GHSA_38jv_5279_wg99_c9df8f7b a rs:Vulnerability ;
+    rdfs:label "GHSA-38jv-5279-wg99" ;
+    rs:affectsPackage rs:pkg_PyPI_urllib3_1_23_0_46b4d8e8 ;
+    rs:belongsTo rs:CWE_409 .
+
+rs:vuln_GHSA_65pc_fj4g_8rjx_9fe9e88a a rs:Vulnerability ;
+    rdfs:label "GHSA-65pc-fj4g-8rjx" ;
+    rs:affectsPackage rs:pkg_PyPI_idna_2_7_0_00048aca ;
+    rs:belongsTo rs:CWE_1333 .
+
+rs:vuln_GHSA_8q59_q68h_6hv4_728d3880 a rs:Vulnerability ;
+    rdfs:label "GHSA-8q59-q68h-6hv4" ;
+    rs:affectsPackage rs:pkg_PyPI_pyyaml_5_3_1_f32572c5 ;
+    rs:belongsTo rs:CWE_20 .
+
+rs:vuln_GHSA_9hjg_9r4m_mvj7_32d7b63e a rs:Vulnerability ;
+    rdfs:label "GHSA-9hjg-9r4m-mvj7" ;
+    rs:affectsPackage rs:pkg_PyPI_requests_2_19_1_d85c4263 ;
+    rs:belongsTo rs:CWE_522 .
+
+rs:vuln_GHSA_9wx4_h78v_vm56_6a334c57 a rs:Vulnerability ;
+    rdfs:label "GHSA-9wx4-h78v-vm56" ;
+    rs:affectsPackage rs:pkg_PyPI_requests_2_19_1_d85c4263 ;
+    rs:belongsTo rs:CWE_670 .
+
+rs:vuln_GHSA_g4mx_q9vg_27p4_73ac72e7 a rs:Vulnerability ;
+    rdfs:label "GHSA-g4mx-q9vg-27p4" ;
+    rs:affectsPackage rs:pkg_PyPI_urllib3_1_23_0_46b4d8e8 ;
+    rs:belongsTo rs:CWE_200 .
+
+rs:vuln_GHSA_gc5v_m9x4_r6x2_b9828ad8 a rs:Vulnerability ;
+    rdfs:label "GHSA-gc5v-m9x4-r6x2" ;
+    rs:affectsPackage rs:pkg_PyPI_requests_2_19_1_d85c4263 ;
+    rs:belongsTo rs:CWE_377 .
+
+rs:vuln_GHSA_gwvm_45gx_3cf8_8c1b5d02 a rs:Vulnerability ;
+    rdfs:label "GHSA-gwvm-45gx-3cf8" ;
+    rs:affectsPackage rs:pkg_PyPI_urllib3_1_23_0_46b4d8e8 ;
+    rs:belongsTo rs:CWE_200,
+        rs:CWE_601 .
+
+rs:vuln_GHSA_j8r2_6x86_q33q_b09fcc95 a rs:Vulnerability ;
+    rdfs:label "GHSA-j8r2-6x86-q33q" ;
+    rs:affectsPackage rs:pkg_PyPI_requests_2_19_1_d85c4263 ;
+    rs:belongsTo rs:CWE_200 .
+
+rs:vuln_GHSA_jjg7_2v4v_x38h_79b5a9b3 a rs:Vulnerability ;
+    rdfs:label "GHSA-jjg7-2v4v-x38h" ;
+    rs:affectsPackage rs:pkg_PyPI_idna_2_7_0_00048aca ;
+    rs:belongsTo rs:CWE_1333,
+        rs:CWE_400 .
+
+rs:vuln_GHSA_mh33_7rrq_662w_80a0c362 a rs:Vulnerability ;
+    rdfs:label "GHSA-mh33-7rrq-662w" ;
+    rs:affectsPackage rs:pkg_PyPI_urllib3_1_23_0_46b4d8e8 ;
+    rs:belongsTo rs:CWE_295 .
+
+rs:vuln_GHSA_pq67_6m6q_mj2v_3522d1d4 a rs:Vulnerability ;
+    rdfs:label "GHSA-pq67-6m6q-mj2v" ;
+    rs:affectsPackage rs:pkg_PyPI_urllib3_1_23_0_46b4d8e8 ;
+    rs:belongsTo rs:CWE_601 .
+
+rs:vuln_GHSA_qccp_gfcp_xxvc_0d988969 a rs:Vulnerability ;
+    rdfs:label "GHSA-qccp-gfcp-xxvc" ;
+    rs:affectsPackage rs:pkg_PyPI_urllib3_1_23_0_46b4d8e8 ;
+    rs:belongsTo rs:CWE_200 .
+
+rs:vuln_GHSA_r64q_w8jr_g9qp_27c98c09 a rs:Vulnerability ;
+    rdfs:label "GHSA-r64q-w8jr-g9qp" ;
+    rs:affectsPackage rs:pkg_PyPI_urllib3_1_23_0_46b4d8e8 ;
+    rs:belongsTo rs:CWE_93 .
+
+rs:vuln_GHSA_v845_jxx5_vc9f_9975ced1 a rs:Vulnerability ;
+    rdfs:label "GHSA-v845-jxx5-vc9f" ;
+    rs:affectsPackage rs:pkg_PyPI_urllib3_1_23_0_46b4d8e8 ;
+    rs:belongsTo rs:CWE_200 .
+
+rs:vuln_GHSA_vxq7_64xx_v4gw_3e875898 a rs:Vulnerability ;
+    rdfs:label "GHSA-vxq7-64xx-v4gw" ;
+    rs:affectsPackage rs:pkg_PyPI_urllib3_1_23_0_46b4d8e8 ;
+    rs:belongsTo rs:CWE_770 .
+
+rs:vuln_GHSA_wqvq_5m8c_6g24_d259a31a a rs:Vulnerability ;
+    rdfs:label "GHSA-wqvq-5m8c-6g24" ;
+    rs:affectsPackage rs:pkg_PyPI_urllib3_1_23_0_46b4d8e8 ;
+    rs:belongsTo rs:CWE_74 .
+
+rs:vuln_GHSA_x84v_xcm2_53pg_82ca7c62 a rs:Vulnerability ;
+    rdfs:label "GHSA-x84v-xcm2-53pg" ;
+    rs:affectsPackage rs:pkg_PyPI_requests_2_19_1_d85c4263 ;
+    rs:belongsTo rs:CWE_522 .
+
+rs:vuln_private_key_bae281b1 a rs:Vulnerability ;
+    rdfs:label "private-key" ;
+    rs:belongsTo rs:CWE_798 .
+
+rs:file_demo_key_pem_bb424ad7 a rs:File ;
+    rdfs:label "demo_key.pem" .
+
+rs:CWE_1333 a rs:CWE ;
+    rdfs:label "CWE-1333" .
+
+rs:CWE_409 a rs:CWE ;
+    rdfs:label "CWE-409" .
+
+rs:CWE_522 a rs:CWE ;
+    rdfs:label "CWE-522" .
+
+rs:CWE_601 a rs:CWE ;
+    rdfs:label "CWE-601" .
+
+rs:Module a owl:Class ;
+    rdfs:label "Module" .
+
+rs:Repository a owl:Class ;
+    rdfs:label "Repository" .
+
+rs:pkg_PyPI_pyyaml_5_3_1_f32572c5 a rs:Package ;
+    rdfs:label "pyyaml@5.3.1" ;
+    rs:ecosystem "PyPI" ;
+    rs:hasVulnerability rs:vuln_CVE_2020_14343_8670c516,
+        rs:vuln_GHSA_8q59_q68h_6hv4_728d3880 ;
+    rs:version "5.3.1" .
+
+rs:File a owl:Class ;
+    rdfs:label "File" .
+
+rs:pkg_PyPI_idna_2_7_0_00048aca a rs:Package ;
+    rdfs:label "idna@2.7.0" ;
+    rs:ecosystem "PyPI" ;
+    rs:hasVulnerability rs:vuln_CVE_2024_3651_c0f0b4e6,
+        rs:vuln_CVE_2026_45409_b5f163a7,
+        rs:vuln_GHSA_65pc_fj4g_8rjx_9fe9e88a,
+        rs:vuln_GHSA_jjg7_2v4v_x38h_79b5a9b3 ;
+    rs:version "2.7.0" .
+
+rs:DependencyRelationship a owl:Class ;
+    rdfs:label "DependencyRelationship" .
+
+rs:Package a owl:Class ;
+    rdfs:label "Package" .
+
+rs:CWE_200 a rs:CWE ;
+    rdfs:label "CWE-200" .
+
+rs:pkg_PyPI_requests_2_19_1_d85c4263 a rs:Package ;
+    rdfs:label "requests@2.19.1" ;
+    rs:ecosystem "PyPI" ;
+    rs:hasVulnerability rs:vuln_CVE_2018_18074_c397ef72,
+        rs:vuln_CVE_2023_32681_acbd1583,
+        rs:vuln_CVE_2024_35195_849905d3,
+        rs:vuln_CVE_2024_47081_6fd02865,
+        rs:vuln_CVE_2026_25645_74d4cc6f,
+        rs:vuln_GHSA_9hjg_9r4m_mvj7_32d7b63e,
+        rs:vuln_GHSA_9wx4_h78v_vm56_6a334c57,
+        rs:vuln_GHSA_gc5v_m9x4_r6x2_b9828ad8,
+        rs:vuln_GHSA_j8r2_6x86_q33q_b09fcc95,
+        rs:vuln_GHSA_x84v_xcm2_53pg_82ca7c62 ;
+    rs:version "2.19.1" .
+
+rs:CWE a owl:Class ;
+    rdfs:label "CWE" .
+
+rs:CVE a owl:Class ;
+    rdfs:label "CVE" ;
+    rdfs:subClassOf rs:Vulnerability .
+
+rs:file_requirements_txt_4d7c51b1 a rs:File ;
+    rdfs:label "requirements.txt" .
+
+rs:SecurityFinding a owl:Class ;
+    rdfs:label "SecurityFinding" .
+
+rs:pkg_PyPI_urllib3_1_23_0_46b4d8e8 a rs:Package ;
+    rdfs:label "urllib3@1.23.0" ;
+    rs:ecosystem "PyPI" ;
+    rs:hasVulnerability rs:vuln_CVE_2018_25091_56434283,
+        rs:vuln_CVE_2019_11236_163c5343,
+        rs:vuln_CVE_2019_11324_594e755c,
+        rs:vuln_CVE_2020_26137_c0cb4296,
+        rs:vuln_CVE_2023_43804_7f168a8d,
+        rs:vuln_CVE_2023_45803_b2e3aeef,
+        rs:vuln_CVE_2024_37891_29eb7008,
+        rs:vuln_CVE_2025_50181_25d611bf,
+        rs:vuln_CVE_2025_66471_c1ca549f,
+        rs:vuln_CVE_2026_21441_48c04c3c,
+        rs:vuln_CVE_2026_44431_45443b20,
+        rs:vuln_CVE_2026_97689_ba49d64e,
+        rs:vuln_GHSA_2xpw_w6gg_jr37_91cead57,
+        rs:vuln_GHSA_34jh_p97f_mpxf_f8e001d9,
+        rs:vuln_GHSA_38jv_5279_wg99_c9df8f7b,
+        rs:vuln_GHSA_g4mx_q9vg_27p4_73ac72e7,
+        rs:vuln_GHSA_gwvm_45gx_3cf8_8c1b5d02,
+        rs:vuln_GHSA_mh33_7rrq_662w_80a0c362,
+        rs:vuln_GHSA_pq67_6m6q_mj2v_3522d1d4,
+        rs:vuln_GHSA_qccp_gfcp_xxvc_0d988969,
+        rs:vuln_GHSA_r64q_w8jr_g9qp_27c98c09,
+        rs:vuln_GHSA_v845_jxx5_vc9f_9975ced1,
+        rs:vuln_GHSA_vxq7_64xx_v4gw_3e875898,
+        rs:vuln_GHSA_wqvq_5m8c_6g24_d259a31a ;
+    rs:version "1.23.0" .
+
+rs:Vulnerability a owl:Class ;
+    rdfs:label "Vulnerability" .
+
