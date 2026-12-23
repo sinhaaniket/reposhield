@@ -35,6 +35,13 @@ def main() -> int:
     save_evaluation_result(result, args.output)
     print(json.dumps(result["metrics"], indent=2))
 
+    # Print any non-passing or failed-scanner cases for immediate CI visibility.
+    notable = [c for c in result.get("cases", []) if c.get("outcome") not in ("tp", "tn")]
+    if notable:
+        print("\nNon-passing cases:")
+        for c in notable:
+            print(f"  - {c['case_id']} ({c.get('case_type')}): outcome={c.get('outcome')} scanners={c.get('scanners')}")
+
     if result.get("rag_evaluation"):
         print("\nRAG Embedding Comparison:")
         for label, data in result["rag_evaluation"].items():

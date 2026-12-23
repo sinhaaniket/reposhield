@@ -462,7 +462,17 @@ def run_semgrep(workspace_path: str | Path, settings: Settings | None = None) ->
             )
         local_rules = Path(__file__).resolve().parents[3] / "scanners" / "semgrep" / "rules.yml"
         config_arg = str(local_rules) if local_rules.is_file() else "auto"
-        cmd = [binary, "--config", config_arg, "--json", "--quiet", str(workspace)]
+        cmd = [
+            binary,
+            "scan",
+            "--config",
+            config_arg,
+            "--json",
+            "--quiet",
+            "--metrics=off",
+            "--disable-version-check",
+            str(workspace),
+        ]
 
     proc, duration_ms, retries, err, timed_out = _run_subprocess(
         cmd, timeout=max(cfg.scanner_timeout_seconds, 180), max_retries=cfg.scanner_max_retries
