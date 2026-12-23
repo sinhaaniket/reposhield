@@ -1,0 +1,247 @@
+{
+  "timestamp": "2026-12-23T17:23:05.176773+00:00",
+  "top_k": 3,
+  "queries_count": 10,
+  "models": {
+    "minilm": {
+      "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+      "chunk_count": 23,
+      "top_k": 3,
+      "hit_at_k": 1.0,
+      "mrr": 1.0,
+      "queries_evaluated": 10,
+      "details": [
+        {
+          "query": "parameterized queries SQL injection f-string execute",
+          "expected_cwe": "CWE-89",
+          "hit": true,
+          "rank": 1,
+          "top_cwes": [
+            "CWE-89",
+            "CWE-89",
+            "CWE-89"
+          ]
+        },
+        {
+          "query": "subprocess shell=True OS command injection",
+          "expected_cwe": "CWE-78",
+          "hit": true,
+          "rank": 1,
+          "top_cwes": [
+            "CWE-78",
+            "CWE-78",
+            "CWE-502"
+          ]
+        },
+        {
+          "query": "hardcoded API key rotate secret .env gitleaks",
+          "expected_cwe": "CWE-798",
+          "hit": true,
+          "rank": 1,
+          "top_cwes": [
+            "CWE-798",
+            "CWE-798",
+            "CWE-798"
+          ]
+        },
+        {
+          "query": "pickle.loads yaml.load unsafe deserialization",
+          "expected_cwe": "CWE-502",
+          "hit": true,
+          "rank": 1,
+          "top_cwes": [
+            "CWE-502",
+            "CWE-502",
+            "CWE-1395"
+          ]
+        },
+        {
+          "query": "weak hash MD5 SHA1 TLS verify false",
+          "expected_cwe": "CWE-327",
+          "hit": true,
+          "rank": 1,
+          "top_cwes": [
+            "CWE-327",
+            "CWE-327",
+            "CWE-502"
+          ]
+        },
+        {
+          "query": "SSRF internal IP cloud metadata allowlist",
+          "expected_cwe": "CWE-918",
+          "hit": true,
+          "rank": 1,
+          "top_cwes": [
+            "CWE-918",
+            "CWE-918",
+            "CWE-16"
+          ]
+        },
+        {
+          "query": "path traversal symlink workspace root containment",
+          "expected_cwe": "CWE-22",
+          "hit": true,
+          "rank": 1,
+          "top_cwes": [
+            "CWE-22",
+            "CWE-22",
+            "CWE-16"
+          ]
+        },
+        {
+          "query": "transitive dependency CVE upgrade SBOM lockfile",
+          "expected_cwe": "CWE-1395",
+          "hit": true,
+          "rank": 1,
+          "top_cwes": [
+            "CWE-1395",
+            "CWE-1395",
+            "CWE-1395"
+          ]
+        },
+        {
+          "query": "XSS innerHTML output encoding CSP",
+          "expected_cwe": "CWE-79",
+          "hit": true,
+          "rank": 1,
+          "top_cwes": [
+            "CWE-79",
+            "CWE-79",
+            "CWE-918"
+          ]
+        },
+        {
+          "query": "Docker non-root container cap-drop misconfiguration",
+          "expected_cwe": "CWE-16",
+          "hit": true,
+          "rank": 1,
+          "top_cwes": [
+            "CWE-16",
+            "CWE-16",
+            "CWE-798"
+          ]
+        }
+      ]
+    },
+    "bge_small": {
+      "embedding_model": "BAAI/bge-small-en-v1.5",
+      "chunk_count": 23,
+      "top_k": 3,
+      "hit_at_k": 1.0,
+      "mrr": 1.0,
+      "queries_evaluated": 10,
+      "details": [
+        {
+          "query": "parameterized queries SQL injection f-string execute",
+          "expected_cwe": "CWE-89",
+          "hit": true,
+          "rank": 1,
+          "top_cwes": [
+            "CWE-89",
+            "CWE-89",
+            "CWE-89"
+          ]
+        },
+        {
+          "query": "subprocess shell=True OS command injection",
+          "expected_cwe": "CWE-78",
+          "hit": true,
+          "rank": 1,
+          "top_cwes": [
+            "CWE-78",
+            "CWE-78",
+            "CWE-502"
+          ]
+        },
+        {
+          "query": "hardcoded API key rotate secret .env gitleaks",
+          "expected_cwe": "CWE-798",
+          "hit": true,
+          "rank": 1,
+          "top_cwes": [
+            "CWE-798",
+            "CWE-798",
+            "CWE-16"
+          ]
+        },
+        {
+          "query": "pickle.loads yaml.load unsafe deserialization",
+          "expected_cwe": "CWE-502",
+          "hit": true,
+          "rank": 1,
+          "top_cwes": [
+            "CWE-502",
+            "CWE-502",
+            "CWE-78"
+          ]
+        },
+        {
+          "query": "weak hash MD5 SHA1 TLS verify false",
+          "expected_cwe": "CWE-327",
+          "hit": true,
+          "rank": 1,
+          "top_cwes": [
+            "CWE-327",
+            "CWE-327",
+            "CWE-502"
+          ]
+        },
+        {
+          "query": "SSRF internal IP cloud metadata allowlist",
+          "expected_cwe": "CWE-918",
+          "hit": true,
+          "rank": 1,
+          "top_cwes": [
+            "CWE-918",
+            "CWE-918",
+            "CWE-16"
+          ]
+        },
+        {
+          "query": "path traversal symlink workspace root containment",
+          "expected_cwe": "CWE-22",
+          "hit": true,
+          "rank": 1,
+          "top_cwes": [
+            "CWE-22",
+            "CWE-22",
+            "CWE-16"
+          ]
+        },
+        {
+          "query": "transitive dependency CVE upgrade SBOM lockfile",
+          "expected_cwe": "CWE-1395",
+          "hit": true,
+          "rank": 1,
+          "top_cwes": [
+            "CWE-1395",
+            "CWE-1395",
+            "CWE-1395"
+          ]
+        },
+        {
+          "query": "XSS innerHTML output encoding CSP",
+          "expected_cwe": "CWE-79",
+          "hit": true,
+          "rank": 1,
+          "top_cwes": [
+            "CWE-79",
+            "CWE-79",
+            "CWE-918"
+          ]
+        },
+        {
+          "query": "Docker non-root container cap-drop misconfiguration",
+          "expected_cwe": "CWE-16",
+          "hit": true,
+          "rank": 1,
+          "top_cwes": [
+            "CWE-16",
+            "CWE-16",
+            "CWE-798"
+          ]
+        }
+      ]
+    }
+  }
+}

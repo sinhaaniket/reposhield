@@ -8,6 +8,7 @@ on:
       - "datasets/golden/**"
       - "knowledge_base/**"
       - "scripts/**"
+      - "reports/evaluation/docker_baseline.json"
       - ".github/workflows/evaluation.yml"
   pull_request:
     paths:
@@ -50,15 +51,20 @@ jobs:
         run: |
           curl -sfL https://raw.githubusercontent.com/aquasecurity/trivy/main/contrib/install.sh | sh -s -- -b /usr/local/bin
 
-      - name: Run Golden Dataset Evaluation
+      - name: Run Golden Dataset Evaluation & Regression Gate
         env:
           SCANNER_RUNNER_MODE: local
           ALLOW_LOCAL_FIXTURE_PATHS: "true"
         run: |
           python scripts/generate_golden_dataset.py
-          python scripts/run_evaluation.py --output reports/evaluation/ci_eval.json --scanners semgrep gitleaks osv-scanner trivy
+          python scripts/run_evaluation.py \
+            --output reports/evaluation/ci_eval.json \
+            --baseline reports/evaluation/docker_baseline.json \
+            --max-drop 0.05 \
+            --scanners semgrep gitleaks osv-scanner trivy
 
       - name: Upload Evaluation Artifact
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: evaluation-report

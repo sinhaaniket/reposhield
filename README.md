@@ -138,6 +138,17 @@ Evaluated across **32 curated golden test cases** (vulnerable code, safe baselin
 
 *Note on the single false negative (`secret_02_aws_access_key`):* it uses AWS's official documentation example key (`AKIAIOSFODNN7EXAMPLE`), which Gitleaks intentionally allowlists as a non-secret placeholder.
 
+### RAG Embedding Comparison
+
+Benchmarked across 10 targeted CWE queries against the curated 10-document / 23-chunk OWASP & CWE corpus in ChromaDB ([`reports/evaluation/rag_embedding_comparison.json`](reports/evaluation/rag_embedding_comparison.json)):
+
+| Embedding Model | Chunks | Hit@3 | MRR | Rank 1 Hits |
+|-----------------|--------|-------|-----|-------------|
+| `sentence-transformers/all-MiniLM-L6-v2` *(default)* | `23` | **1.0000** | **1.0000** | `10 / 10` |
+| `BAAI/bge-small-en-v1.5` | `23` | **1.0000** | **1.0000** | `10 / 10` |
+
+Both models tied at rank-1 retrieval across all 10 queries on this focused corpus, so `all-MiniLM-L6-v2` is kept as the default for its smaller footprint and faster CPU inference.
+
 Sample real-scanner audit reports are available in [`reports/samples/`](reports/samples/).
 
 ---
